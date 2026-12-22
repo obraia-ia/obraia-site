@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ObraIA · orçamento e gestão de obra com IA · por Lucas Mendes</title>
+<meta name="description" content="O ObraIA lê o PDF do projeto, monta a EAP e o orçamento com a tabela SINAPI oficial do seu estado e acompanha o avanço real de cada obra.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -27 124 124'%3E%3Crect x='-12' y='-27' width='124' height='124' rx='26' fill='%230E0E0D'/%3E%3Cpath d='M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z' fill='%23F2F0EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  @property --fundo  { syntax:'<color>'; inherits:true; initial-value:#0E0E0D; }
+  @property --cartao { syntax:'<color>'; inherits:true; initial-value:#161615; }
+  @property --texto  { syntax:'<color>'; inherits:true; initial-value:#F2F0EB; }
+  @property --suave  { syntax:'<color>'; inherits:true; initial-value:#A9A59D; }
+  @property --linha  { syntax:'<color>'; inherits:true; initial-value:rgba(255,255,255,.09); }
+  :root { --fundo:#0E0E0D; --cartao:#161615; --texto:#F2F0EB; --suave:#A9A59D; --linha:rgba(255,255,255,.09); --laranja:#F2843A; --marca:#8FB2E8;
+          transition:--fundo .9s ease, --cartao .9s ease, --texto .9s ease, --suave .9s ease, --linha .9s ease; }
+  :root[data-tema="claro"] { --fundo:#ECEDEF; --cartao:#E1E3E7; --texto:#12161D; --suave:#5F6672; --linha:rgba(0,0,0,.1); }
+
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font-family:'Instrument Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  #cerebro { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+
+  /* Topo fixo */
+  .barra { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--fundo) 82%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid transparent; transition:border-color .3s; }
+  .barra.rolou { border-bottom-color:var(--linha); }
+  header { display:flex; justify-content:space-between; align-items:center; padding:16px 0; gap:16px; }
+  .marca { display:inline-flex; align-items:center; gap:8px; font-size:19px; letter-spacing:-.01em; }
+  .marca .o { font-weight:700; }
+  .marca .ia { font-weight:600; font-size:.74em; letter-spacing:.12em; margin-left:.22em; color:var(--suave); vertical-align:.1em; }
+  .marca .por { color:var(--suave); font-size:13px; font-weight:400; letter-spacing:.01em; margin-left:6px; padding-left:12px; border-left:1px solid var(--linha); white-space:nowrap; }
+  .marca .ondas { fill:var(--texto); display:block; }
+  .acoes-topo { display:flex; align-items:center; gap:20px; }
+  .voltar { font-size:14px; color:var(--suave); }
+  .voltar:hover { color:var(--texto); }
+  .mini { font-size:13.5px; font-weight:600; background:var(--texto); color:var(--fundo); border-radius:999px; padding:9px 16px; opacity:0; transform:translateY(-4px); pointer-events:none; transition:opacity .3s, transform .3s; }
+  .barra.rolou .mini { opacity:1; transform:none; pointer-events:auto; }
+
+  .sobretitulo { font-size:11px; letter-spacing:.18em; color:var(--suave); text-transform:uppercase; }
+  h1 { font-size:clamp(36px,5.2vw,62px); line-height:1.03; margin:16px 0 0; font-weight:700; letter-spacing:-.025em; }
+  h1 span { display:block; font-weight:400; color:var(--suave); }
+  h2 { font-size:clamp(26px,3.4vw,38px); line-height:1.1; margin:0; font-weight:700; letter-spacing:-.015em; }
+  h2 em { font-style:normal; color:var(--laranja); }
+  .intro { color:var(--suave); font-size:16px; line-height:1.6; margin:12px 0 32px; max-width:620px; }
+  .centro { text-align:center; }
+  .centro .intro { margin-left:auto; margin-right:auto; }
+
+  /* Logo da ferramenta */
+  .logo-f { color:var(--marca); display:block; flex:none; }
+  .logo-f.gira { animation:gira 30s linear infinite; }
+  @keyframes gira { to { transform:rotate(360deg); } }
+  .selo-curso { display:inline-flex; align-items:center; gap:12px; padding:8px 18px 8px 10px; border:1px solid var(--linha); border-radius:999px; background:color-mix(in srgb, var(--cartao) 70%, transparent); }
+  .selo-curso .logo-f { width:30px; height:30px; }
+  .selo-curso b { font-size:17px; font-weight:600; letter-spacing:-.01em; }
+  .selo-curso span { font-size:13px; color:var(--suave); padding-left:12px; border-left:1px solid var(--linha); }
+
+  /* Abertura */
+  .abertura { display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center; padding:40px 0 64px; }
+  .abertura h1 { margin-top:22px; }
+  .abertura p.lead { color:var(--suave); font-size:18px; line-height:1.6; max-width:520px; margin:24px 0 32px; }
+  .botoes { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .botao { display:inline-flex; align-items:center; gap:10px; background:var(--texto); color:var(--fundo); border-radius:999px; padding:15px 26px; font-weight:600; font-size:15px; transition:transform .2s, box-shadow .3s; box-shadow:0 0 0 0 rgba(242,132,58,0); }
+  .botao:hover { transform:translateY(-1px); box-shadow:0 8px 30px -8px rgba(242,132,58,.55); }
+  .botao svg { flex:none; transition:transform .2s; }
+  .botao:hover svg { transform:translateX(3px); }
+  .botao.laranja { background:var(--laranja); color:#141412; }
+  .cta { display:flex; justify-content:center; margin-top:36px; }
+  .link { font-size:15px; border-bottom:1px solid color-mix(in srgb, var(--texto) 30%, transparent); padding-bottom:2px; }
+  .link:hover { border-color:var(--texto); }
+  .foto { position:relative; }
+  .foto::before { content:''; position:absolute; inset:8% -6% -4%; background:radial-gradient(closest-side, color-mix(in srgb, var(--marca) 40%, transparent), transparent); filter:blur(30px); z-index:-1; animation:brilho 7s ease-in-out infinite alternate; }
+  @keyframes brilho { from { opacity:.5; } to { opacity:1; } }
+  .quadro { aspect-ratio:3/4; border-radius:22px; overflow:hidden; background:#121211; border:1px solid rgba(255,255,255,.08); }
+  .quadro img { width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; transform-origin:50% 0; animation:aproxima 20s ease-in-out infinite alternate; }
+  @keyframes aproxima { from { transform:scale(1); } to { transform:scale(1.045); } }
+
+  /* Números */
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--linha); border-bottom:1px solid var(--linha); }
+  .numeros div { padding:26px 20px 26px 0; }
+  .numeros div + div { padding-left:22px; border-left:1px solid var(--linha); }
+  .numeros b { display:block; font-size:34px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .numeros span { font-size:13.5px; color:var(--suave); }
+
+  section { padding:96px 0 0; }
+
+  /* Explicação (lado a lado) */
+  .versus { display:grid; gap:12px; }
+  .vs { display:grid; grid-template-columns:1fr 44px 1fr; align-items:stretch; }
+  .vs > div { border:1px solid var(--linha); border-radius:16px; padding:20px 22px; }
+  .vs > div + span + div { background:var(--cartao); border-color:color-mix(in srgb, var(--marca) 40%, transparent); }
+  .vs small { display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--suave); margin-bottom:8px; }
+  .vs > div + span + div small { color:var(--marca); }
+  .vs p { margin:0; font-size:15px; line-height:1.5; }
+  .vs > div:first-child p { color:var(--suave); }
+  .vs .seta { display:grid; place-items:center; color:var(--laranja); font-size:20px; }
+  .surge.visto .seta { animation:empurra 1.8s ease-in-out infinite; }
+  @keyframes empurra { 50% { transform:translateX(4px); } }
+
+  /* Benefícios */
+  .ganhos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .ganho { background:var(--cartao); border:1px solid var(--linha); border-radius:18px; padding:26px; transition:border-color .3s, transform .3s; }
+  .ganho:hover { border-color:color-mix(in srgb, var(--marca) 45%, transparent); transform:translateY(-2px); }
+  .ganho .icone { width:38px; height:38px; border-radius:11px; background:color-mix(in srgb, var(--marca) 15%, transparent); display:grid; place-items:center; margin-bottom:18px; }
+  .ganho .icone .logo-f { width:20px; height:20px; }
+  .ganho h3 { font-size:17px; margin:0 0 8px; font-weight:600; }
+  .ganho p { margin:0; font-size:14.5px; line-height:1.55; color:var(--suave); }
+
+  /* Por que agora */
+  .motivos { list-style:none; margin:0; padding:0; counter-reset:m; border-top:1px solid var(--linha); }
+  .motivos li { counter-increment:m; display:grid; grid-template-columns:60px 1fr; padding:22px 0; border-bottom:1px solid var(--linha); font-size:18px; line-height:1.5; }
+  .motivos li::before { content:counter(m, decimal-leading-zero); color:var(--laranja); font-size:14px; padding-top:4px; }
+  .fecho { margin:24px 0 0; font-size:18px; font-weight:600; }
+
+  /* Trilhas */
+  .trilhas { display:grid; gap:18px; }
+  .trilha { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; background:var(--cartao); border:1px solid var(--linha); border-radius:24px; padding:28px; }
+  .trilha:nth-child(even) .cena { order:2; }
+  .trilha .num { font-size:13px; color:var(--laranja); letter-spacing:.1em; }
+  .trilha h3 { font-size:26px; margin:8px 0 8px; font-weight:700; letter-spacing:-.01em; }
+  .trilha > div > p { margin:0 0 20px; color:var(--suave); font-size:15.5px; line-height:1.55; }
+  .pilulas { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+  .pilulas li { font-size:14px; border:1px solid var(--linha); border-radius:999px; padding:8px 14px 8px 26px; position:relative; }
+  .pilulas li::before { content:''; position:absolute; left:12px; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:var(--laranja); }
+
+  /* Cenas animadas: painéis escuros fixos */
+  .cena { position:relative; aspect-ratio:5/4; border-radius:18px; overflow:hidden; background:#121211; color:#F2F0EB; font-size:13px; }
+  .cena::before { content:''; position:absolute; left:50%; top:-30%; width:70%; height:70%; transform:translateX(-50%); background:radial-gradient(closest-side, color-mix(in srgb, var(--marca) 34%, transparent), transparent); filter:blur(20px); }
+  .janela { position:absolute; inset:12% 9% 10%; border:1px solid rgba(242,240,235,.12); border-radius:14px; background:rgba(22,22,21,.85); padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .janela .topo-j { display:flex; gap:6px; padding-bottom:10px; border-bottom:1px solid rgba(242,240,235,.08); font-size:11px; color:#A9A59D; align-items:center; }
+  .janela .topo-j i { width:7px; height:7px; border-radius:50%; background:rgba(242,240,235,.18); }
+  .janela .topo-j span { margin-left:8px; }
+  [data-passo] { opacity:0; transform:translateY(8px); transition:opacity .45s ease, transform .45s ease; }
+  [data-passo].on { opacity:1; transform:none; }
+  .balao { max-width:80%; padding:9px 12px; border-radius:12px; line-height:1.4; font-size:12.5px; }
+  .balao.eu { align-self:flex-end; background:rgba(242,240,235,.1); }
+  .balao.ia { align-self:flex-start; border:1px solid rgba(242,240,235,.12); color:#D9D5CC; }
+  .arquivo { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; background:#F2F0EB; color:#121211; font-weight:600; font-size:12px; }
+  .arquivo b { width:18px; height:22px; border-radius:3px; background:#F2843A; display:block; }
+  .pasta { display:grid; grid-template-columns:1fr 14px 1fr 14px; gap:8px; align-items:center; font-size:12px; padding:7px 0; border-bottom:1px solid rgba(242,240,235,.06); }
+  .pasta .de { color:#D9D5CC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pasta .para { color:#A9A59D; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pasta .seta, .pasta .ok { color:#F2843A; }
+  .terminal { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px; gap:8px; }
+  .terminal .l { white-space:nowrap; overflow:hidden; clip-path:inset(0 100% 0 0); opacity:1; transform:none; transition:clip-path 1.1s steps(34); }
+  .terminal .l.on { clip-path:inset(0 0 0 0); }
+  .terminal .p { color:#F2843A; }
+  .terminal .c { color:#A9A59D; }
+  .grade-p { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+  .grade-p i { height:16px; border-radius:3px; background:rgba(242,240,235,.07); transition:background .4s; }
+  .grade-p i.on { background:rgba(242,240,235,.22); }
+  .grafico { display:flex; align-items:flex-end; gap:10px; flex:1; min-height:70px; margin-top:6px; padding-top:6px; border-top:1px solid rgba(242,240,235,.08); }
+  .grafico i { flex:1; background:#F2843A; border-radius:3px 3px 0 0; transform:scaleY(0); transform-origin:bottom; transition:transform .7s cubic-bezier(.2,.8,.2,1); opacity:1; }
+  .grafico i.on { transform:scaleY(1); }
+  .fluxo { gap:0; }
+  .no { display:flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid rgba(242,240,235,.12); border-radius:10px; font-size:12.5px; background:rgba(242,240,235,.03); }
+  .no b { width:20px; height:20px; border-radius:6px; display:grid; place-items:center; font-size:11px; font-weight:600; background:rgba(242,132,58,.16); color:#F2843A; flex:none; }
+  .no small { margin-left:auto; color:#A9A59D; font-size:11px; }
+  .fio { width:2px; height:14px; margin-left:21px; background:rgba(242,240,235,.14); opacity:1; transform:none; transition:background .4s; }
+  .fio.on { background:#F2843A; }
+
+  /* Ementa */
+  .ementa-grupo { margin-top:36px; }
+  .ementa-grupo > h3 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); font-weight:500; margin:0 0 6px; }
+  .modulos { border-top:1px solid var(--linha); }
+  details { border-bottom:1px solid var(--linha); }
+  summary { list-style:none; display:grid; grid-template-columns:52px 1fr 24px; gap:16px; align-items:baseline; padding:20px 0; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  .n { font-size:13px; color:var(--suave); font-variant-numeric:tabular-nums; }
+  summary h4 { font-size:18px; margin:0 0 4px; font-weight:600; }
+  summary p { margin:0; font-size:14.5px; color:var(--suave); line-height:1.5; }
+  .mais { width:24px; height:24px; position:relative; align-self:center; }
+  .mais::before, .mais::after { content:''; position:absolute; left:5px; right:5px; top:11px; height:1.5px; background:var(--texto); transition:transform .3s; }
+  .mais::after { transform:rotate(90deg); }
+  details[open] .mais::after { transform:rotate(0); }
+  details ul { margin:0 0 22px 68px; padding:0; list-style:none; display:grid; gap:9px; }
+  details li { font-size:15px; line-height:1.5; padding-left:18px; position:relative; }
+  details li::before { content:''; position:absolute; left:0; top:.65em; width:7px; height:1.5px; background:var(--laranja); }
+
+  /* Comparação */
+  .comparar { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--linha); border-radius:20px; overflow:hidden; }
+  .comparar > div { padding:28px; }
+  .comparar > div + div { background:var(--cartao); border-left:1px solid var(--linha); }
+  .comparar h3 { font-size:14px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 18px; font-weight:600; color:var(--suave); }
+  .comparar > div + div h3 { color:var(--laranja); }
+  .comparar ul { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+  .comparar li { font-size:15.5px; line-height:1.5; padding-left:26px; position:relative; }
+  .comparar li::before { position:absolute; left:0; top:0; font-size:14px; }
+  .comparar > div:first-child li { color:var(--suave); }
+  .comparar > div:first-child li::before { content:'—'; color:var(--suave); }
+  .comparar > div + div li::before { content:'✓'; color:var(--laranja); }
+
+  /* Para quem é */
+  .publico { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 28px; list-style:none; padding:0; margin:0; }
+  .publico li { font-size:16px; line-height:1.5; padding:16px 0 16px 30px; border-bottom:1px solid var(--linha); position:relative; }
+  .publico li::before { content:'✓'; position:absolute; left:0; top:16px; color:var(--laranja); }
+
+  /* O que você leva */
+  .leva { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .leva div { border-top:2px solid var(--laranja); padding-top:16px; }
+  .leva h3 { font-size:16px; margin:0 0 6px; font-weight:600; }
+  .leva p { margin:0; font-size:14.5px; line-height:1.55; color:var(--suave); }
+
+  /* Inscrição e garantia */
+  .oferta { position:relative; overflow:hidden; max-width:620px; margin:0 auto; background:var(--cartao); border:1px solid color-mix(in srgb, var(--marca) 35%, var(--linha)); border-radius:26px; padding:40px; }
+  .oferta::before { content:''; position:absolute; right:-20%; top:-40%; width:70%; height:80%; background:radial-gradient(closest-side, color-mix(in srgb, var(--marca) 26%, transparent), transparent); filter:blur(30px); pointer-events:none; }
+  .oferta > * { position:relative; }
+  .oferta-topo { display:flex; align-items:center; gap:14px; padding-bottom:22px; border-bottom:1px solid var(--linha); }
+  .oferta-topo .logo-f { width:42px; height:42px; }
+  .oferta-topo small { display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--suave); }
+  .oferta-topo h3 { margin:4px 0 0; font-size:22px; letter-spacing:-.01em; }
+  .oferta ul { list-style:none; margin:22px 0 28px; padding:0; display:grid; gap:13px; }
+  .oferta li { font-size:15.5px; line-height:1.45; padding-left:28px; position:relative; }
+  .oferta li::before { content:'✓'; position:absolute; left:0; color:var(--laranja); }
+  .oferta .botao { width:100%; justify-content:center; font-size:16px; padding:17px 24px; }
+  .oferta .miudo { text-align:center; font-size:13px; color:var(--suave); margin:14px 0 0; }
+  .garantia { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; max-width:760px; margin:56px auto 0; }
+  .garantia svg { width:170px; height:170px; display:block; }
+  .garantia .roda { transform-origin:100px 100px; animation:gira 26s linear infinite; }
+  .garantia text { font-family:'Instrument Sans',sans-serif; }
+  .garantia h3 { font-size:24px; margin:0 0 10px; letter-spacing:-.01em; }
+  .garantia p { margin:0; color:var(--suave); font-size:16px; line-height:1.6; }
+
+  .professor { display:grid; grid-template-columns:260px 1fr; gap:48px; align-items:center; }
+  .professor img { width:260px; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 50%; border-radius:20px; display:block; }
+  .professor .cargo { margin:6px 0 0; color:var(--laranja); font-size:14px; }
+  .professor p.bio { color:var(--suave); font-size:16.5px; line-height:1.65; margin:16px 0 0; max-width:640px; }
+  .feitos { display:flex; gap:40px; margin-top:26px; padding-top:22px; border-top:1px solid var(--linha); flex-wrap:wrap; }
+  .feitos b { display:block; font-size:30px; font-weight:700; letter-spacing:-.02em; }
+  .feitos span { font-size:13.5px; color:var(--suave); }
+
+  .perguntas summary { grid-template-columns:1fr 24px; }
+  .perguntas summary h4 { font-size:17px; margin:0; }
+  .perguntas details p { margin:0 0 22px; color:var(--suave); font-size:15px; line-height:1.6; max-width:760px; }
+
+  .chamada { margin-top:96px; position:relative; overflow:hidden; background:var(--cartao); border:1px solid var(--linha); border-radius:24px; padding:56px 44px; text-align:center; }
+  .chamada::before { content:''; position:absolute; left:50%; top:-60%; width:60%; height:120%; transform:translateX(-50%); background:radial-gradient(closest-side, color-mix(in srgb, var(--marca) 26%, transparent), transparent); filter:blur(30px); pointer-events:none; }
+  .chamada > * { position:relative; }
+  .chamada .logo-f { width:44px; height:44px; margin:0 auto 18px; }
+  .chamada p { color:var(--suave); margin:12px auto 28px; font-size:16px; max-width:540px; line-height:1.55; }
+
+  footer { margin-top:72px; border-top:1px solid var(--linha); padding:28px 0 48px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; font-size:13px; color:var(--suave); }
+  footer div { display:flex; gap:22px; flex-wrap:wrap; }
+  footer a:hover { color:var(--texto); }
+  footer .icone { display:inline-flex; align-items:center; gap:8px; transition:color .2s; }
+
+  /* Entrada suave ao rolar */
+  .surge { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .surge.visto { opacity:1; transform:none; }
+
+  @media (max-width:900px) {
+    .abertura { grid-template-columns:1fr; gap:36px; padding:20px 0 48px; }
+    .foto { max-width:440px; width:100%; margin:0 auto; }
+    .numeros { grid-template-columns:repeat(2,1fr); }
+    .numeros div:nth-child(3) { padding-left:0; border-left:0; }
+    .numeros div:nth-child(n+3) { border-top:1px solid var(--linha); }
+    .ganhos, .leva { grid-template-columns:1fr; }
+    .vs { grid-template-columns:1fr; }
+    .vs .seta { transform:rotate(90deg); height:34px; }
+    .surge.visto .vs .seta { animation:none; }
+    .trilha { grid-template-columns:1fr; gap:24px; padding:18px; }
+    .trilha:nth-child(even) .cena { order:0; }
+    .cena { aspect-ratio:auto; height:380px; }
+    .janela { inset:8% 5% 6%; }
+    .comparar { grid-template-columns:1fr; }
+    .comparar > div + div { border-left:0; border-top:1px solid var(--linha); }
+    .publico { grid-template-columns:1fr; }
+    .motivos li { grid-template-columns:44px 1fr; font-size:16px; }
+    summary { grid-template-columns:34px 1fr 24px; gap:12px; }
+    details ul { margin-left:46px; }
+    .oferta { padding:28px 22px; }
+    .garantia { grid-template-columns:1fr; text-align:center; gap:20px; }
+    .garantia svg { margin:0 auto; width:150px; height:150px; }
+    .professor { grid-template-columns:1fr; gap:20px; }
+    .professor img { width:180px; }
+    .chamada { padding:40px 22px; }
+    section { padding-top:72px; }
+    .marca .por, .voltar { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .quadro img, .foto::before, .logo-f.gira, .garantia .roda, .surge.visto .seta { animation:none; }
+    .surge, [data-passo] { opacity:1; transform:none; transition:none; }
+    .terminal .l { clip-path:none; }
+    .grafico i { transform:none; }
+  }
+  /* ObraIA: a planta vira orçamento */
+  .capa.obraia { aspect-ratio:auto; min-height:400px; background:#121211; display:flex; align-items:center; justify-content:center; padding:36px; }
+  .capa.obraia::before { content:''; position:absolute; left:50%; top:-20%; width:70%; height:60%; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(143,178,232,.2), transparent); filter:blur(24px); }
+  .orc { position:relative; width:100%; max-width:430px; font-size:12px; color:#A9A59D; }
+  .orc .pdf { position:relative; overflow:hidden; display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid rgba(242,240,235,.14); border-radius:12px; color:#F2F0EB; margin-bottom:16px; animation:motor-some 10s infinite; }
+  .orc .ic { font-size:9.5px; font-weight:700; letter-spacing:.06em; color:#121211; background:#8FB2E8; border-radius:4px; padding:4px 5px; }
+  .orc .nm { font-size:13px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .orc .lendo, .orc .lido { margin-left:auto; font-size:11.5px; white-space:nowrap; }
+  .orc .lendo { color:#8FB2E8; animation:orc-lendo 10s infinite; }
+  .orc .lido { position:absolute; right:12px; color:#F2843A; opacity:0; animation:orc-lido 10s infinite; }
+  .orc .varre { position:absolute; top:0; bottom:0; left:0; width:30%; background:linear-gradient(90deg, transparent, rgba(143,178,232,.25), transparent); transform:translateX(-110%); animation:orc-varre 10s infinite; }
+  .orc .tab { border-top:1px solid rgba(242,240,235,.1); }
+  .orc .cab, .orc .lin { display:grid; grid-template-columns:46px 1fr 62px 74px; gap:8px; padding:8px 0; border-bottom:1px solid rgba(242,240,235,.07); align-items:center; }
+  .orc .cab { font-size:10px; letter-spacing:.1em; text-transform:uppercase; opacity:0; animation:orc-cab 10s infinite; }
+  .orc .lin { color:#D9D5CC; font-variant-numeric:tabular-nums; opacity:0; }
+  .orc .cab span:last-child, .orc .lin span:last-child, .orc .lin span:nth-child(3) { text-align:right; }
+  .orc .lin span:first-child { color:#A9A59D; }
+  .orc .sv { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#F2F0EB; }
+  .orc .tot { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0 0; opacity:0; animation:orc-tot 10s infinite; }
+  .orc .tot b { color:#F2843A; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .orc .gerados { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; opacity:0; animation:orc-gerados 10s infinite; }
+  .orc .gerados span { font-size:11.5px; padding:5px 10px; border-radius:999px; background:#F2F0EB; color:#121211; font-weight:600; }
+  @keyframes orc-varre { 0%, 2% { transform:translateX(-110%); } 16% { transform:translateX(360%); } 16.1%, 100% { transform:translateX(-110%); opacity:0; } }
+  @keyframes orc-lendo { 0%, 16% { opacity:1; } 18%, 100% { opacity:0; } }
+  @keyframes orc-lido { 0%, 17% { opacity:0; } 19%, 92% { opacity:1; } 97%, 100% { opacity:0; } }
+  @keyframes orc-cab { 0%, 19% { opacity:0; transform:translateY(6px); } 22%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  .orc .o0 { animation:orc-l0 10s infinite; }
+  @keyframes orc-l0 { 0%, 24% { opacity:0; transform:translateY(6px); } 27%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  .orc .o1 { animation:orc-l1 10s infinite; }
+  @keyframes orc-l1 { 0%, 31% { opacity:0; transform:translateY(6px); } 34%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  .orc .o2 { animation:orc-l2 10s infinite; }
+  @keyframes orc-l2 { 0%, 38% { opacity:0; transform:translateY(6px); } 41%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  .orc .o3 { animation:orc-l3 10s infinite; }
+  @keyframes orc-l3 { 0%, 45% { opacity:0; transform:translateY(6px); } 48%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  @keyframes orc-tot { 0%, 54% { opacity:0; transform:translateY(6px); } 57%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  @keyframes orc-gerados { 0%, 64% { opacity:0; transform:translateY(6px); } 67%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .orc * { animation:none !important; } .orc .cab, .orc .lin, .orc .tot, .orc .gerados, .orc .lido { opacity:1; } .orc .lendo, .orc .varre { display:none; } }
+
+  /* Página do ObraIA */
+  @keyframes motor-some { 0%, 92% { opacity:1; } 97%, 100% { opacity:0; } }
+  .abertura-o { text-align:center; padding:56px 0 0; }
+  .abertura-o .selo-curso .ondas { fill:var(--texto); width:30px; height:auto; }
+  .abertura-o h1 { max-width:900px; margin:22px auto 0; }
+  .abertura-o .lead { color:var(--suave); font-size:18px; line-height:1.6; max-width:680px; margin:24px auto 32px; }
+  .abertura-o .botoes { justify-content:center; }
+  .confianca { display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin:22px 0 0; font-size:13.5px; color:var(--suave); }
+  .confianca span::before { content:'✓ '; color:var(--azul, #8FB2E8); }
+  .demo { position:relative; margin:56px auto 0; max-width:1000px; }
+  .demo::before { content:''; position:absolute; inset:-8% 10% 30%; background:radial-gradient(closest-side, rgba(143,178,232,.22), transparent); filter:blur(40px); z-index:-1; }
+  .demo-legenda { text-align:center; font-size:13px; color:var(--suave); margin:14px 0 0; }
+  .tela { border-radius:16px; overflow:hidden; border:1px solid rgba(242,240,235,.12); background:#121211; box-shadow:0 30px 80px -40px rgba(0,0,0,.7); }
+  .tela-topo { display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(242,240,235,.08); font-size:11px; color:#A9A59D; }
+  .tela-topo i { width:8px; height:8px; border-radius:50%; background:rgba(242,240,235,.18); }
+  .tela-topo span { margin-left:8px; }
+  .tela video { width:100%; aspect-ratio:1376/728; display:block; object-fit:cover; background:#1b1b1a; }
+  .dores { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .dor { background:var(--cartao); border:1px solid var(--linha); border-radius:18px; padding:26px 28px; display:flex; flex-direction:column; }
+  .dor h3 { font-size:19px; margin:0 0 10px; font-weight:600; }
+  .dor > p { margin:0 0 20px; color:var(--suave); font-size:15px; line-height:1.55; flex:1; }
+  .no-obraia { border-top:1px solid var(--linha); padding-top:16px; }
+  .no-obraia small { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#8FB2E8; }
+  :root[data-tema="claro"] .no-obraia small { color:#1E3A8A; }
+  .no-obraia p { margin:6px 0 0; font-size:15px; line-height:1.55; }
+  .passos { display:grid; gap:18px; }
+  .passo { display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; background:var(--cartao); border:1px solid var(--linha); border-radius:24px; padding:28px; }
+  .passo.inverte .passo-midia { order:2; }
+  .passo .num { font-size:12.5px; color:var(--laranja); letter-spacing:.12em; }
+  .passo h3 { font-size:25px; line-height:1.2; margin:10px 0; font-weight:700; letter-spacing:-.01em; }
+  .passo > div > p { margin:0 0 20px; color:var(--suave); font-size:15.5px; line-height:1.6; }
+  .cena-orc { position:relative; background:#121211; border-radius:16px; padding:34px 30px; overflow:hidden; display:flex; justify-content:center; }
+  .cena-orc::before { content:''; position:absolute; left:50%; top:-30%; width:70%; height:60%; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(143,178,232,.2), transparent); filter:blur(24px); }
+  .abas { display:inline-flex; gap:4px; padding:4px; border-radius:999px; border:1px solid var(--linha); margin-bottom:12px; }
+  .abas button { font:inherit; font-size:13px; border:0; background:none; color:var(--suave); padding:7px 14px; border-radius:999px; cursor:pointer; }
+  .abas button.on { background:var(--texto); color:var(--fundo); }
+  .aba-tela { display:none; }
+  .aba-tela.on { display:block; animation:aparece .4s ease; }
+  @keyframes aparece { from { opacity:0; } to { opacity:1; } }
+  .depos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .depo { margin:0; background:var(--cartao); border:1px solid var(--linha); border-radius:18px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:22px; }
+  .depo blockquote { margin:0; font-size:15px; line-height:1.6; }
+  .depo figcaption { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--suave); }
+  .depo figcaption b { display:block; color:var(--texto); font-size:14px; font-weight:600; }
+  .ini { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:12.5px; font-weight:600; background:rgba(143,178,232,.16); color:#8FB2E8; flex:none; }
+  .planos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch; }
+  .plano { position:relative; background:var(--cartao); border:1px solid var(--linha); border-radius:22px; padding:30px 26px; display:flex; flex-direction:column; }
+  .plano.rec { border-color:rgba(242,132,58,.6); box-shadow:0 20px 60px -30px rgba(242,132,58,.45); }
+  .selo-rec { position:absolute; top:-11px; left:26px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; background:var(--laranja); color:#141412; border-radius:999px; padding:4px 10px; }
+  .plano h3 { font-size:20px; margin:0; }
+  .plano small { color:var(--suave); font-size:13px; }
+  .preco { display:flex; align-items:flex-start; gap:4px; margin:20px 0 4px; }
+  .preco b { font-size:52px; line-height:1; letter-spacing:-.03em; }
+  .preco span { font-size:14px; color:var(--suave); line-height:1.2; padding-top:6px; }
+  .plano .dia { margin:4px 0 0; font-size:14px; }
+  .plano .extra { margin:6px 0 0; font-size:13px; color:var(--laranja); }
+  .plano .cobr { margin:16px 0 0; font-size:13px; line-height:1.55; color:var(--suave); }
+  .plano .quem { margin:14px 0 22px; font-size:14px; line-height:1.5; flex:1; }
+  .plano .quem b { display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); font-weight:600; margin-bottom:4px; }
+  .plano .botao { justify-content:center; }
+  .seguro { display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin:26px 0 0; font-size:13.5px; color:var(--suave); }
+  .seguro span::before { content:'✓ '; color:var(--laranja); }
+  .feito-por { text-align:center; font-size:12.5px; color:var(--suave); margin-top:28px; }
+  @media (max-width:900px) {
+    .abertura-o { padding-top:28px; }
+    .dores, .depos, .planos { grid-template-columns:1fr; }
+    .passo { grid-template-columns:1fr; gap:22px; padding:18px; }
+    .passo.inverte .passo-midia { order:0; }
+    .cena-orc { padding:24px 16px; }
+    .planos { gap:24px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cerebro" aria-hidden="true"></canvas>
+
+<div class="barra" id="barra">
+  <div class="wrap">
+    <header>
+      <a class="marca" href="#" aria-label="ObraIA, por Lucas Mendes">
+      <svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg>
+      <span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span>
+      <span class="por" aria-hidden="true">por Lucas Mendes</span>
+    </a>
+      <div class="acoes-topo">
+        <a class="voltar" href="index.html#engenharia">← Voltar ao início</a>
+        <a class="mini" href="#planos">Quero o ObraIA</a>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="abertura-o" data-secao-tema="escuro">
+    <div class="selo-curso"><svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg><b>ObraIA</b><span>orçamento e gestão de obra com IA</span></div>
+    <h1>Quantifique, monitore e precifique qualquer obra<span>em minutos, não em dias.</span></h1>
+    <p class="lead">Com o PDF do projeto, o ObraIA monta toda a EAP e o orçamento com a tabela SINAPI oficial do estado que você escolher, ou com a sua composição própria, criada dentro da plataforma. Depois, acompanha o avanço real de cada obra. Tudo no mesmo lugar, sem várias planilhas.</p>
+    <div class="botoes">
+      <a class="botao" href="#planos">Quero o ObraIA<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="link" href="#como-funciona">Ver como funciona</a>
+    </div>
+    <div class="confianca"><span>7 dias de garantia</span><span>Cancele quando quiser</span><span>27 estados</span></div>
+    <div class="demo surge">
+      <div class="tela"><div class="tela-topo"><i></i><i></i><i></i><span>ObraIA · leitura da planta</span></div><video muted loop playsinline preload="metadata" src="https://app.marabertoeng.com.br/video-obraia.mp4.mp4"></video></div>
+      <p class="demo-legenda">O ObraIA transformando uma planta em orçamento, em tempo real.</p>
+    </div>
+  </div>
+
+  <section data-secao-tema="escuro">
+    <div class="centro surge">
+      <h2>O que consome o seu tempo técnico <em>e não deveria</em></h2>
+      <p class="intro">Quatro tarefas que tomam dias de qualquer escritório de engenharia, e como o ObraIA resolve cada uma.</p>
+    </div>
+    <div class="dores">
+      <div class="dor surge"><h3>Quantificar um projeto</h3><p>Medir planta no braço ou no AutoCAD, item por item, toma o dia inteiro. E ainda assim algo passa despercebido na hora de fechar o orçamento.</p><div class="no-obraia"><small>No ObraIA</small><p>Você envia o PDF da planta e recebe o quantitativo organizado por disciplina em minutos, pronto para conferir.</p></div></div>
+      <div class="dor surge"><h3>Monitorar suas obras</h3><p>Com mais de uma obra andando, o avanço real de cada canteiro só chega quando alguém liga contando. E nem sempre bate com o planejado.</p><div class="no-obraia"><small>No ObraIA</small><p>Avanço físico e financeiro na mesma tela, com curva S e cronograma atualizados conforme a obra evolui.</p></div></div>
+      <div class="dor surge"><h3>Precificar uma obra</h3><p>Preço garimpado item por item, em tabela que desatualiza todo mês, e o cliente perguntando de onde saiu cada número.</p><div class="no-obraia"><small>No ObraIA</small><p>Preço SINAPI oficial, por estado, com a origem de cada item à mostra. Nada de número sem lastro.</p></div></div>
+      <div class="dor surge"><h3>Ter uma segunda visão técnica</h3><p>Revisar um projeto sozinho, na correria, deixa passar um detalhe que só aparece depois: na obra ou, pior, numa fiscalização.</p><div class="no-obraia"><small>No ObraIA</small><p>O auditor de coerência cruza cotas, áreas e vãos e entrega a lista de pendências e divergências antes de você fechar o orçamento.</p></div></div>
+    </div>
+    <div class="cta surge"><a class="botao" href="#planos">Quero o ObraIA<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <section id="como-funciona" data-secao-tema="claro">
+    <div class="centro surge">
+      <h2>Da planta ao orçamento, <em>e do orçamento à obra</em></h2>
+      <p class="intro">Como funciona, na prática.</p>
+    </div>
+    <div class="passos">
+      <article class="passo surge ">
+        <div class="passo-midia"><div class="cena-orc"><div class="orc" aria-hidden="true">
+          <div class="pdf"><span class="ic">PDF</span><span class="nm">planta-residencial.pdf</span><span class="lendo">lendo o projeto…</span><span class="lido">✓ lido</span><i class="varre"></i></div>
+          <div class="tab">
+            <div class="cab"><span>Código</span><span>Serviço</span><span>Qtd.</span><span>Total</span></div>
+            <div class="lin o0"><span>87905</span><span class="sv">Alvenaria de vedação 14 cm</span><span>312,4 m²</span><span>R$ 18.230</span></div><div class="lin o1"><span>93358</span><span class="sv">Contrapiso 4 cm</span><span>210,0 m²</span><span>R$ 7.940</span></div><div class="lin o2"><span>96530</span><span class="sv">Revestimento cerâmico</span><span>145,8 m²</span><span>R$ 11.120</span></div><div class="lin o3"><span>73969</span><span class="sv">Pintura acrílica 2 demãos</span><span>480,2 m²</span><span>R$ 6.410</span></div>
+            <div class="tot"><span>Total · SINAPI PE 09/26</span><b>R$ 243.870</b></div>
+          </div>
+          <div class="gerados"><span>EAP</span><span>Curva ABC</span><span>Cronograma</span><span>Curva S</span></div>
+        </div></div></div>
+        <div>
+          <div class="num">01 · QUANTIFICAR</div>
+          <h3>Do PDF ao orçamento pronto, sem medir nada no braço</h3>
+          <p>Você envia a planta em PDF: arquitetônico, estrutural, elétrico ou hidrossanitário. O sistema lê o projeto, organiza os serviços por disciplina e monta a planilha com o preço SINAPI já aplicado.</p>
+          <ul class="pilulas"><li>Os 27 estados, com base SINAPI atualizada</li><li>Curva ABC, cronograma e EAP gerados junto com o orçamento</li><li>Você confere e assina: a decisão técnica continua sua</li></ul>
+        </div>
+      </article>
+      <article class="passo surge inverte">
+        <div class="passo-midia"><div class="abas" role="tablist"><button class="on" data-aba="0" role="tab" aria-selected="true">Cronograma e curva S</button><button data-aba="1" role="tab" aria-selected="false">Painel financeiro</button></div><div class="abas-telas"><div class="aba-tela on"><div class="tela"><div class="tela-topo"><i></i><i></i><i></i><span>ObraIA · cronograma</span></div><video muted loop playsinline preload="metadata" src="https://app.marabertoeng.com.br/obraia-03.mp4.mp4"></video></div></div><div class="aba-tela"><div class="tela"><div class="tela-topo"><i></i><i></i><i></i><span>ObraIA · previsto e realizado</span></div><video muted loop playsinline preload="metadata" src="https://app.marabertoeng.com.br/obraia-04.mp4.mp4"></video></div></div></div></div>
+        <div>
+          <div class="num">02 · MONITORAR</div>
+          <h3>Suas obras com número atualizado, não com “mais ou menos”</h3>
+          <p>Cada obra ganha um painel próprio: percentual executado, curva S e cronograma físico-financeiro. Quando o cliente perguntar quanto já foi feito, a resposta está pronta.</p>
+          <ul class="pilulas"><li>Avanço físico e financeiro lado a lado, em tempo real</li><li>Curva S com desvio de prazo calculado automaticamente</li><li>Histórico de medição que aguenta pergunta de fiscalização</li></ul>
+        </div>
+      </article>
+      <article class="passo surge ">
+        <div class="passo-midia"><div class="tela"><div class="tela-topo"><i></i><i></i><i></i><span>ObraIA · orçamento</span></div><video muted loop playsinline preload="metadata" src="https://app.marabertoeng.com.br/obraia-02.mp4.mp4"></video></div></div>
+        <div>
+          <div class="num">03 · PRECIFICAR</div>
+          <h3>Preço com origem à mostra, não achismo de tabela velha</h3>
+          <p>Cada item do orçamento mostra de onde veio o preço: SINAPI, estado e data de referência. A curva ABC separa o que pesa no orçamento do que não pesa, para você negociar o que realmente importa.</p>
+          <ul class="pilulas"><li>Preço SINAPI oficial, sempre com a origem visível</li><li>Curva ABC automática por categoria de serviço</li><li>Nenhum preço fora do SINAPI entrando escondido</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="cta surge"><a class="botao" href="#planos">Quero o ObraIA<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <section data-secao-tema="escuro">
+    <div class="centro surge">
+      <h2>Quem já usa</h2>
+      <p class="intro">Engenheiros que trocaram a planilha reciclada pelo ObraIA.</p>
+    </div>
+    <div class="depos">
+      <figure class="depo surge"><blockquote>“A plataforma é sensacional, interativa e de fácil utilização. Gostei muito da ideia da utilização da IA para elaboração de planejamento e orçamento de obras. Essa ferramenta irá otimizar muito o tempo para a execução desses serviços.”</blockquote><figcaption><span class="ini">LC</span><span><b>Luiz Carlos</b>Engenheiro Civil</span></figcaption></figure>
+      <figure class="depo surge"><blockquote>“Consegui usar ele bem. É um aplicativo muito bom para nós, engenheiros civis que estamos chegando agora à área. Ele soube identificar os erros do projeto e também indicar o que deveria ser feito, além de auxiliar na elaboração do orçamento.”</blockquote><figcaption><span class="ini">AT</span><span><b>Angelline Tauana</b>Engenheira Civil</span></figcaption></figure>
+      <figure class="depo surge"><blockquote>“A leitura automática dos projetos e a geração do orçamento agilizam muito o processo de levantamento de quantitativos, reduzindo o tempo em tarefas repetitivas. A conferência técnica continua sendo essencial, mas a ferramenta já entrega uma excelente base de trabalho.”</blockquote><figcaption><span class="ini">JL</span><span><b>Jorge Luiz</b>Engenheiro Civil</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="planos" data-secao-tema="escuro">
+    <div class="centro surge">
+      <h2>Escolha o seu <em>plano</em></h2>
+      <p class="intro">Cobrança automática mês a mês. Não é parcelamento, então não trava o limite do seu cartão.</p>
+    </div>
+    <div class="planos">
+      <div class="plano surge">
+        <h3>Semestral</h3><small>assinatura mensal · 6 meses</small>
+        <div class="preco"><span>R$</span><b>119</b><span>,90<br>/mês</span></div>
+        <p class="dia">R$ 4,00 por dia</p>
+        <p class="cobr">Cobrança mensal automática. R$ 119,90 hoje e mais 5 mensalidades iguais, uma por mês. Não é parcelamento: não trava o limite do cartão.</p>
+        <p class="quem"><b>Para quem</b> quer testar o sistema numa obra ou num ciclo de propostas antes de se comprometer.</p>
+        <a class="botao" href="https://pay.kiwify.com.br/BgSb2Ct" target="_blank" rel="noopener">Assinar 6 meses<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="plano surge rec">
+        <span class="selo-rec">Recomendado</span>
+        <h3>Anual</h3><small>assinatura mensal · 12 meses</small>
+        <div class="preco"><span>R$</span><b>97</b><span>,00<br>/mês</span></div>
+        <p class="dia">R$ 3,23 por dia</p>
+        <p class="extra">19% mais barato por mês que o semestral</p>
+        <p class="cobr">Cobrança mensal automática. R$ 97,00 hoje e mais 11 mensalidades iguais, uma por mês. Não é parcelamento: não trava o limite do cartão.</p>
+        <p class="quem"><b>Para quem</b> toca obra ou orça o ano todo e quer o ciclo completo, do primeiro orçamento à entrega.</p>
+        <a class="botao laranja" href="https://pay.kiwify.com.br/DziIV47" target="_blank" rel="noopener">Assinar 12 meses<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="plano surge">
+        <h3>2 anos</h3><small>assinatura mensal · 24 meses</small>
+        <div class="preco"><span>R$</span><b>87</b><span>,00<br>/mês</span></div>
+        <p class="dia">R$ 2,90 por dia</p>
+        <p class="extra">O menor valor por mês, com preço travado por 2 anos</p>
+        <p class="cobr">Cobrança mensal automática. R$ 87,00 hoje e mais 23 mensalidades iguais. As atualizações do sistema entram sem custo. Não é parcelamento: não trava o limite do cartão.</p>
+        <p class="quem"><b>Para quem</b> já decidiu que a IA entra no processo e não quer refazer essa conta todo ano.</p>
+        <a class="botao" href="https://pay.kiwify.com.br/yiSHvOr" target="_blank" rel="noopener">Assinar 24 meses<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="seguro"><span>Cancele quando quiser</span><span>7 dias de garantia</span><span>Sem multa, sem fidelidade</span><span>Pagamento seguro pela Kiwify</span></div>
+    <div class="garantia surge">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="anel-garantia" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+        <g class="roda"><text font-size="15" font-weight="600" letter-spacing="1.5" fill="currentColor"><textPath href="#anel-garantia" textLength="496">GARANTIA DE 7 DIAS · GARANTIA DE 7 DIAS · </textPath></text></g>
+        <circle cx="100" cy="100" r="54" fill="#F2843A"/>
+        <text x="100" y="112" text-anchor="middle" font-size="54" font-weight="700" fill="#141412">7</text>
+        <text x="100" y="134" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="2" fill="#141412">DIAS</text>
+      </svg>
+      <div>
+        <h3>Teste por 7 dias</h3>
+        <p>Se não fizer sentido para o seu escritório, devolvemos o seu investimento, sem burocracia. E depois disso você segue livre: cancele quando quiser, direto pelo e-mail da compra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="perguntas" data-secao-tema="escuro">
+    <h2 class="surge">Perguntas antes de decidir</h2>
+    <div class="modulos" style="margin-top:28px">
+      <details><summary><h4>Preciso saber programar ou entender de IA?</h4><span class="mais" aria-hidden="true"></span></summary><p>Não. Você usa como um site comum: envia o PDF da planta e confere o resultado. O sistema foi feito para engenheiro de obra, não para programador.</p></details>
+      <details><summary><h4>O sistema substitui a minha responsabilidade técnica?</h4><span class="mais" aria-hidden="true"></span></summary><p>Não, e nem deveria. O ObraIA acelera o levantamento e a cotação. A decisão técnica, a conferência e a assinatura continuam sendo suas.</p></details>
+      <details><summary><h4>Funciona para obra pública, com SINAPI e Lei 14.133?</h4><span class="mais" aria-hidden="true"></span></summary><p>Sim. O sistema trabalha com preços SINAPI por estado, nos 27 estados, e foi construído pensando no contexto de contratos públicos e fiscalização.</p></details>
+      <details><summary><h4>E se eu quiser cancelar depois?</h4><span class="mais" aria-hidden="true"></span></summary><p>Cancele quando quiser, direto pelo e-mail da compra. Sem multa, sem período mínimo e sem burocracia. Nenhum plano tem fidelidade.</p></details>
+      <details><summary><h4>Como funciona a garantia de 7 dias?</h4><span class="mais" aria-hidden="true"></span></summary><p>Teste por 7 dias. Se não fizer sentido para o seu escritório, devolvemos o valor pago, sem burocracia e sem precisar justificar.</p></details>
+      <details><summary><h4>O preço pode reajustar depois que eu assinar?</h4><span class="mais" aria-hidden="true"></span></summary><p>No plano de 2 anos, a mensalidade fica travada por dois anos. Atualizações e novos recursos entram sem custo extra em qualquer plano.</p></details>
+    </div>
+
+    <div class="chamada surge">
+      <h2>Pare de quantificar, monitorar e precificar <em>no improviso</em></h2>
+      <p>7 dias de garantia. Cancele quando quiser. Comece hoje mesmo.</p>
+      <a class="botao laranja" href="#planos">Escolher meu plano<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="feito-por">ObraIA, desenvolvido por Mar Aberto Engenharia</p>
+  </section>
+
+  <footer data-secao-tema="escuro">
+    <span>ObraIA · por Lucas Mendes · 2026</span>
+    <div><a class="icone" href="https://www.instagram.com/eng.lucasmendess/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>@eng.lucasmendess</span></a><a class="icone" href="https://wa.me/5581997977068" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.1 1.5 1.9 2 .2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4v.4c0 .4-.2.9-.6 1.1-.5.3-1.2.5-2 .3-1.4-.4-2.6-1.2-3.6-2.3-.9-1-1.6-2.2-1.8-3.4-.1-.6 0-1.1.3-1.5z" fill="currentColor"/></svg><span>(81) 99797-7068</span></a></div>
+  </footer>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const barra = document.getElementById('barra');
+  const marcarTopo = () => barra.classList.toggle('rolou', scrollY > 420);
+  addEventListener('scroll', marcarTopo, { passive:true }); marcarTopo();
+
+  const atual = new Map();
+  const temaObs = new IntersectionObserver(es => {
+    es.forEach(e => atual.set(e.target, e.isIntersecting));
+    const visivel = [...atual].find(([, v]) => v);
+    if (visivel) raiz.dataset.tema = visivel[0].dataset.secaoTema;
+  }, { rootMargin:'-50% 0px -50% 0px' });
+  document.querySelectorAll('[data-secao-tema]').forEach(s => temaObs.observe(s));
+
+  const surge = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); surge.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll('.surge').forEach(el => surge.observe(el));
+
+  // Vídeos: tocam só quando aparecem na tela
+  const olho = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !parado && v.closest('.aba-tela, .demo, .passo-midia') && (!v.closest('.aba-tela') || v.closest('.aba-tela.on'))) v.play().catch(() => {});
+    else v.pause();
+  }), { threshold:.35 });
+  document.querySelectorAll('video').forEach(v => olho.observe(v));
+
+  // Abas do Monitorar
+  document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click', () => {
+    const caixa = b.closest('.passo-midia');
+    caixa.querySelectorAll('.abas button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    caixa.querySelectorAll('.aba-tela').forEach((t, i) => {
+      const ativa = i === +b.dataset.aba; t.classList.toggle('on', ativa);
+      const v = t.querySelector('video'); if (ativa && !parado) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    });
+  }));
+
+  // Cérebro de neurônios: pontos na forma de dois hemisférios, girando devagar,
+  // com sinais laranja passando de um neurônio para outro.
+  (() => {
+    const tela = document.getElementById('cerebro');
+    const ctx = tela.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let L, A, dpr;
+    const ajustar = () => { dpr = Math.min(devicePixelRatio || 1, 2); L = innerWidth; A = innerHeight; tela.width = L * dpr; tela.height = A * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    ajustar(); addEventListener('resize', ajustar);
+
+    // Monta os pontos
+    const pts = [];
+    const N = innerWidth < 700 ? 600 : 1100;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < N; i++) {
+      const lado = i % 2 ? 1 : -1;
+      const u = rnd() * Math.PI * 2, v = Math.acos(2 * rnd() - 1);
+      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
+      const dobra = 1 + 0.07 * Math.sin(7 * u + 3 * v) * Math.sin(5 * v);
+      x *= 0.52 * dobra; y *= 0.6 * dobra; z *= 0.86 * dobra;
+      x = lado * (0.05 + Math.abs(x));
+      if (y < -0.25) y *= 0.85;
+      pts.push({ x, y: y * -1 + 0.02, z, laranja: rnd() < 0.03 });
+    }
+    // Ligações entre vizinhos próximos
+    const viz = pts.map(() => []); const lig = [];
+    for (let i = 0; i < N; i++) {
+      const d = [];
+      for (let j = 0; j < N; j++) if (i !== j) { const a = pts[i], b = pts[j]; const q = (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2; if (q < 0.018) d.push([q, j]); }
+      d.sort((p, q) => p[0] - q[0]).slice(0, 2).forEach(([, j]) => { if (i < j || !viz[j].includes(i)) { lig.push([i, j]); viz[i].push(j); viz[j].push(i); } });
+    }
+    // Sinais
+    const sinais = [];
+    const novoSinal = () => { const a = Math.floor(rnd() * N); if (viz[a].length) sinais.push({ a, b: viz[a][Math.floor(rnd() * viz[a].length)], t: 0, saltos: 6 + Math.floor(rnd() * 8) }); };
+
+    const proj = new Array(N);
+    let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / L - .5; my = e.clientY / A - .5; });
+    let corTexto = '242,240,235', quadro = 0;
+    const lerCor = () => { const c = getComputedStyle(raiz).getPropertyValue('--texto').trim(); const m = c.match(/\d+(\.\d+)?/g); if (m && m.length >= 3) corTexto = m.slice(0, 3).map(Number).map(Math.round).join(','); else if (c.startsWith('#')) { const h = c.slice(1); corTexto = [0, 2, 4].map(k => parseInt(h.substr(k, 2), 16)).join(','); } };
+
+    const desenhar = (tempo) => {
+      if (quadro++ % 6 === 0) lerCor();
+      ctx.clearRect(0, 0, L, A);
+      const estreito = L < 860;
+      const cx = estreito ? L * .5 : L * .33, cy = A * .48;
+      const R = Math.min(L * (estreito ? .62 : .36), A * .62);
+      const rolado = Math.min(scrollY / (A * .9), 1);
+      const alfaGeral = 0.8 - rolado * 0.5;
+      const giro = tempo * 0.00011 + mx * 0.6, incl = -0.28 + my * 0.25;
+      const cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(incl), si = Math.sin(incl);
+      for (let i = 0; i < N; i++) {
+        const p = pts[i];
+        let x = p.x * cg - p.z * sg, z = p.x * sg + p.z * cg;
+        let y = p.y * ci - z * si; z = p.y * si + z * ci;
+        const f = 2.6 / (2.6 + z);
+        proj[i] = { x: cx + x * R * f, y: cy + y * R * f, z, f };
+      }
+      ctx.lineWidth = .6;
+      for (const [i, j] of lig) {
+        const a = proj[i], b = proj[j];
+        const prof = (1 - (a.z + b.z) / 2) / 2;
+        ctx.strokeStyle = `rgba(${corTexto},${(0.03 + prof * 0.09) * alfaGeral})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        const a = proj[i]; const prof = (1 - a.z) / 2;
+        ctx.fillStyle = pts[i].laranja ? `rgba(242,132,58,${(0.35 + prof * 0.6) * alfaGeral})` : `rgba(${corTexto},${(0.08 + prof * 0.42) * alfaGeral})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, 0.45 + prof * 0.95 * a.f, 0, 7); ctx.fill();
+      }
+      if (!parado) {
+        if (sinais.length < 16 && rnd() < 0.18) novoSinal();
+        for (let k = sinais.length - 1; k >= 0; k--) {
+          const s = sinais[k]; s.t += 0.045;
+          if (s.t >= 1) { s.saltos--; const prox = viz[s.b].filter(n => n !== s.a); if (!s.saltos || !prox.length) { sinais.splice(k, 1); continue; } s.a = s.b; s.b = prox[Math.floor(rnd() * prox.length)]; s.t = 0; }
+          const a = proj[s.a], b = proj[s.b];
+          const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
+          ctx.strokeStyle = `rgba(242,132,58,${0.35 * alfaGeral})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = `rgba(242,132,58,${0.18 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(255,190,140,${0.95 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+        }
+        requestAnimationFrame(desenhar);
+      }
+    };
+    requestAnimationFrame(desenhar);
+    if (parado) addEventListener('scroll', () => requestAnimationFrame(desenhar), { passive:true });
+  })();
+
+</script>
+</body>
+</html>
