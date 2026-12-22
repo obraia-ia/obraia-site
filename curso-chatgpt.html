@@ -251,6 +251,21 @@
   .surge { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
   .surge.visto { opacity:1; transform:none; }
 
+  /* Manchetes da imprensa */
+  .recortes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .recorte { display:flex; flex-direction:column; gap:16px; background:#F4F2EC; color:#161615; border-radius:14px; padding:22px 22px 18px; text-decoration:none;
+             box-shadow:0 1px 0 rgba(255,255,255,.06), 0 18px 40px -28px rgba(0,0,0,.8); transition:transform .25s ease, box-shadow .25s ease; }
+  .recorte:hover { transform:translateY(-3px); box-shadow:0 24px 50px -26px rgba(0,0,0,.85); }
+  .veiculo { font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#161615; padding-bottom:12px; border-bottom:1px solid rgba(22,22,21,.14); }
+  .titulo-m { font-family:Georgia, 'Times New Roman', serif; font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.005em; flex:1; }
+  .titulo-m mark { background:none; color:#C2561A; }
+  .rodape-m { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:#6F6C66; }
+  .rodape-m span { color:#161615; font-weight:600; }
+  .nota-imprensa { text-align:center; font-size:12.5px; color:var(--suave); margin:18px 0 0; }
+  @media (max-width:900px) {
+    .recortes { grid-template-columns:1fr; gap:12px; }
+    .titulo-m { font-size:18.5px; }
+  }
   @media (max-width:900px) {
     .abertura { grid-template-columns:1fr; gap:36px; padding:20px 0 48px; }
     .foto { max-width:440px; width:100%; margin:0 auto; }
@@ -327,6 +342,23 @@
     <div><b data-conta="0">0</b><span>linhas de código exigidas para começar</span></div>
     <div><b>Gravado</b><span>assista no seu ritmo, no computador ou celular</span></div>
   </div>
+
+  <!-- manchetes -->
+  <section class="imprensa" data-secao-tema="escuro">
+    <div class="centro surge">
+      <h2>O mercado já está <em>pagando por isso</em></h2>
+      <p class="intro">Manchetes recentes da imprensa sobre IA e trabalho. Cada uma abre a matéria original.</p>
+    </div>
+    <div class="recortes">
+      <a class="recorte surge" href="https://exame.com/inteligencia-artificial/habilidade-em-inteligencia-artificial-ja-rende-salario-62-maior-aponta-pesquisa/" target="_blank" rel="noopener"><span class="veiculo">Exame</span><span class="titulo-m">Habilidade em inteligência artificial já rende salário <mark>62%</mark> maior, aponta pesquisa</span><span class="rodape-m"><time>18 ago 2026</time><span>Ler a matéria ↗</span></span></a>
+      <a class="recorte surge" href="https://forbes.com.br/carreira/2025/09/numero-de-empresas-industriais-que-usam-ia-cresce-163-em-dois-anos/" target="_blank" rel="noopener"><span class="veiculo">Forbes Brasil</span><span class="titulo-m">Número de empresas industriais que usam IA cresce <mark>163%</mark> em dois anos</span><span class="rodape-m"><time>24 set 2025</time><span>Ler a matéria ↗</span></span></a>
+      <a class="recorte surge" href="https://exame.com/carreira/quem-domina-ia-ganha-ate-43-a-mais-mesmo-sem-trabalhar-com-tecnologia/" target="_blank" rel="noopener"><span class="veiculo">Exame</span><span class="titulo-m">Quem domina IA ganha até <mark>43%</mark> a mais, mesmo sem trabalhar com tecnologia</span><span class="rodape-m"><time>10 out 2025</time><span>Ler a matéria ↗</span></span></a>
+      <a class="recorte surge" href="https://olhardigital.com.br/2025/08/13/pro/vagas-de-emprego-que-exigem-ia-quadruplicaram-no-brasil/" target="_blank" rel="noopener"><span class="veiculo">Olhar Digital</span><span class="titulo-m">Vagas de emprego que exigem IA <mark>quadruplicaram</mark> no Brasil</span><span class="rodape-m"><time>13 ago 2025</time><span>Ler a matéria ↗</span></span></a>
+      <a class="recorte surge" href="https://forbes.com.br/carreira/2024/11/mais-de-70-dos-empregadores-preferem-habilidades-em-ia-do-que-experiencia/" target="_blank" rel="noopener"><span class="veiculo">Forbes Brasil</span><span class="titulo-m">Mais de <mark>70%</mark> dos empregadores preferem habilidades em IA do que experiência</span><span class="rodape-m"><time>17 nov 2024</time><span>Ler a matéria ↗</span></span></a>
+      <a class="recorte surge" href="https://www.cnnbrasil.com.br/internacional/inteligencia-artificial-deve-afetar-40-dos-empregos-no-mundo-diz-fmi/" target="_blank" rel="noopener"><span class="veiculo">CNN Brasil</span><span class="titulo-m">Inteligência artificial deve afetar <mark>40%</mark> dos empregos no mundo, diz FMI</span><span class="rodape-m"><time>15 jan 2024</time><span>Ler a matéria ↗</span></span></a>
+    </div>
+  </section>
+  <!-- /manchetes -->
 
   <section data-secao-tema="escuro">
     <div class="centro surge">
