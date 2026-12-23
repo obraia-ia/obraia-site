@@ -57,6 +57,7 @@
   .redes a { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--texto); padding:10px 14px; border-radius:999px; border:1px solid var(--linha); background:rgba(22,22,21,.7); }
   .redes a:hover { border-color:rgba(242,132,58,.55); }
   .rodape { margin-top:26px; font-size:12px; color:var(--suave); }
+  .rodape a { text-decoration:underline; text-underline-offset:2px; }
   @media (max-width:360px) { .txt b { font-size:15px; } .link { grid-template-columns:48px 1fr 16px; gap:12px; } .link .ic { width:48px; height:48px; } }
   @media (prefers-reduced-motion:reduce) { .link, .seta { transition:none; } }
 </style>
@@ -119,7 +120,7 @@
     <a href="https://www.instagram.com/eng.lucasmendess/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
     <a href="https://wa.me/5581997977068" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp</a>
   </div>
-  <p class="rodape">ObraIA · por Lucas Mendes · 2026</p>
+  <p class="rodape">ObraIA · por Lucas Mendes · 2026 · <a href="privacidade.html">Privacidade</a></p>
 </main>
 <script>
   const raiz = document.documentElement;
@@ -211,5 +212,6 @@
     if (parado) addEventListener('scroll', () => requestAnimationFrame(desenhar), { passive:true });
   })();
 </script>
+<script src="monitor.js"></script>
 </body>
 </html>
