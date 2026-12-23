@@ -6,7 +6,7 @@
    de cookies não aparece.
    ============================================================ */
 const OBRAIA_CONFIG = {
-  GA4_ID: '',          // Google Analytics 4: começa com "G-"
+  GA4_ID: 'G-KKXS1NLZ9Y',          // Google Analytics 4: começa com "G-"
   META_PIXEL_ID: ''    // Pixel da Meta: só números (15 ou 16 dígitos)
 };
 
