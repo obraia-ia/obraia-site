@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucas Mendes · ObraIA · Links</title>
+<meta name="description" content="Mentorias, cursos e ferramentas de IA do Lucas Mendes, criador do ObraIA.">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -27 124 124'%3E%3Crect x='-12' y='-27' width='124' height='124' rx='26' fill='%230E0E0D'/%3E%3Cpath d='M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z' fill='%23F2F0EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo:#0E0E0D; --cartao:#161615; --texto:#F2F0EB; --suave:#A9A59D; --linha:rgba(255,255,255,.09); --laranja:#F2843A; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--fundo); color:var(--texto); font-family:'Instrument Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  #cerebro { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.8; }
+  main { position:relative; z-index:1; max-width:480px; margin:0 auto; padding:calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom)); text-align:center; }
+
+  .marca { display:inline-flex; align-items:center; gap:9px; font-size:21px; letter-spacing:-.01em; padding:6px 10px; border-radius:12px; }
+  .marca:hover { background:rgba(255,255,255,.05); }
+  .marca .ondas { fill:var(--texto); display:block; width:30px; height:21px; }
+  .marca .o { font-weight:700; }
+  .marca .ia { font-weight:600; font-size:.74em; letter-spacing:.12em; margin-left:.22em; color:var(--suave); vertical-align:.1em; }
+
+  .foto { position:relative; width:184px; height:184px; margin:26px auto 0; }
+  .foto::before { content:''; position:absolute; inset:-22%; background:radial-gradient(closest-side, rgba(242,132,58,.38), transparent); filter:blur(18px); z-index:-1; }
+  .foto img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; border-radius:50%; border:2px solid rgba(242,132,58,.6); box-shadow:0 0 0 6px rgba(242,132,58,.08); display:block; }
+  h1 { font-size:32px; line-height:1.05; letter-spacing:-.02em; margin:22px 0 0; font-weight:700; }
+  .cargo { margin:8px 0 0; font-size:14px; color:var(--laranja); font-weight:600; letter-spacing:.02em; }
+  .frase { margin:12px auto 0; max-width:340px; font-size:15.5px; line-height:1.5; color:var(--suave); }
+
+  .divisor { display:flex; align-items:center; gap:14px; margin:30px 0 16px; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--suave); }
+  .divisor::before, .divisor::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--linha)); }
+  .divisor::after { background:linear-gradient(90deg, var(--linha), transparent); }
+
+  .lista { display:grid; gap:10px; text-align:left; }
+  .link { display:grid; grid-template-columns:56px 1fr 18px; align-items:center; gap:14px; padding:12px 14px 12px 12px; min-height:80px; border-radius:18px; background:rgba(22,22,21,.88); border:1px solid var(--linha); backdrop-filter:blur(6px); transition:transform .2s, border-color .2s, background .2s; }
+  .link:hover, .link:focus-visible { border-color:rgba(242,132,58,.55); transform:translateY(-1px); }
+  .link:active { transform:scale(.985); }
+  .link { --cor:var(--laranja); }
+  .link .ic { width:56px; height:56px; border-radius:14px; display:grid; place-items:center; color:var(--cor); background:rgba(242,132,58,.12); border:1px solid rgba(242,132,58,.22); background:color-mix(in srgb, var(--cor) 15%, transparent); border-color:color-mix(in srgb, var(--cor) 38%, transparent); }
+  .link .ic svg { width:28px; height:28px; }
+  .link .ic .logo-f { color:var(--cor); }
+  .trio { display:flex; align-items:center; gap:2px; }
+  .trio svg { width:15px !important; height:15px !important; }
+  .txt small { display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--laranja); font-weight:600; margin-bottom:4px; }
+  .txt b { display:block; font-size:16px; line-height:1.3; font-weight:600; }
+  .txt em { display:block; font-style:normal; font-size:12px; color:var(--suave); margin-top:4px; }
+  .seta { color:var(--suave); transition:transform .2s, color .2s; }
+  .link:hover .seta { transform:translateX(3px); color:var(--laranja); }
+
+
+  .site { display:inline-flex; margin-top:22px; font-size:14px; color:var(--suave); border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; }
+  .site:hover { color:var(--texto); }
+  .redes { display:flex; justify-content:center; gap:12px; margin-top:22px; }
+  .redes a { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--texto); padding:10px 14px; border-radius:999px; border:1px solid var(--linha); background:rgba(22,22,21,.7); }
+  .redes a:hover { border-color:rgba(242,132,58,.55); }
+  .rodape { margin-top:26px; font-size:12px; color:var(--suave); }
+  @media (max-width:360px) { .txt b { font-size:15px; } .link { grid-template-columns:48px 1fr 16px; gap:12px; } .link .ic { width:48px; height:48px; } }
+  @media (prefers-reduced-motion:reduce) { .link, .seta { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="cerebro" aria-hidden="true"></canvas>
+<main>
+  <a class="marca" href="index.html" aria-label="ObraIA: ir para o site">
+    <svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg>
+    <span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span>
+  </a>
+
+  <div class="foto"><img src="img/lucas-rosto.jpg" alt="Lucas Mendes" width="480" height="480"></div>
+  <h1>Lucas Mendes</h1>
+  <p class="cargo">Engenheiro civil · criador do ObraIA</p>
+  <p class="frase">Mentorias, cursos e ferramentas para dominar a Inteligência Artificial.</p>
+
+  <div class="divisor">Produtos e serviços</div>
+  <nav class="lista" aria-label="Produtos e serviços">
+      <a class="link" href="index.html?mentoria=individual">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg></span>
+        <span class="txt"><small>Mentoria individual</small><b>Aprenda IA comigo, com tarefas tiradas da sua rotina</b></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="index.html?mentoria=grupo">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M6.8 19.5c.7-3.1 2.8-5 5.2-5s4.5 1.9 5.2 5"/><path d="M1.8 18.5c.4-2 1.8-3.4 3.7-3.6M22.2 18.5c-.4-2-1.8-3.4-3.7-3.6"/></svg></span>
+        <span class="txt"><small>Mentoria em grupo</small><b>Sua equipe aprendendo junta, no mesmo método</b></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="curso-claude.html" style="--cor:#D97757">
+        <span class="ic"><svg class="logo-f" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50)" fill="currentColor"><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(0)"/><rect x="-5" y="-38" width="10" height="40" rx="5" transform="rotate(31)"/><rect x="-5" y="-43" width="10" height="45" rx="5" transform="rotate(58)"/><rect x="-5" y="-36" width="10" height="38" rx="5" transform="rotate(92)"/><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(118)"/><rect x="-5" y="-39" width="10" height="41" rx="5" transform="rotate(151)"/><rect x="-5" y="-42" width="10" height="44" rx="5" transform="rotate(179)"/><rect x="-5" y="-37" width="10" height="39" rx="5" transform="rotate(209)"/><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(238)"/><rect x="-5" y="-38" width="10" height="40" rx="5" transform="rotate(268)"/><rect x="-5" y="-42" width="10" height="44" rx="5" transform="rotate(302)"/><rect x="-5" y="-36" width="10" height="38" rx="5" transform="rotate(331)"/></g></svg></span>
+        <span class="txt"><small>Curso</small><b>Claude do zero ao avançado</b><em>*Liberado em 01/01/2027</em></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="curso-chatgpt.html" style="--cor:#10A37F">
+        <span class="ic"><svg class="logo-f" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(0)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(60)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(120)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(180)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(240)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(300)"/></g></svg></span>
+        <span class="txt"><small>Curso</small><b>ChatGPT do zero ao avançado</b><em>*Liberado em 01/01/2027</em></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="curso-n8n.html" style="--cor:#EA4B71">
+        <span class="ic"><svg class="logo-f" viewBox="0 0 66 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><circle cx="8" cy="24" r="5.2"/><circle cx="27" cy="24" r="5.2"/><circle cx="47" cy="24" r="5.2"/><circle cx="58" cy="9" r="5.2"/><path d="M13.2 24h8.6M32.2 24h9.6M32 24c6 0 7-15 20.8-15"/></svg></span>
+        <span class="txt"><small>Curso</small><b>Automações com n8n do zero ao avançado</b><em>*Liberado em 01/01/2027</em></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="obraia.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15.5h5M10 19h3"/></svg></span>
+        <span class="txt"><small>Ferramenta</small><b>ObraIA</b><em>Do PDF do projeto ao orçamento pronto, com a tabela SINAPI</em></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="combo-dominante-ia.html" style="--cor:#F2F0EB">
+        <span class="ic"><span class="trio"><svg class="logo-f" style="color:#10A37F" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(0)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(60)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(120)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(180)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(240)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(300)"/></g></svg><svg class="logo-f" style="color:#D97757" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50)" fill="currentColor"><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(0)"/><rect x="-5" y="-38" width="10" height="40" rx="5" transform="rotate(31)"/><rect x="-5" y="-43" width="10" height="45" rx="5" transform="rotate(58)"/><rect x="-5" y="-36" width="10" height="38" rx="5" transform="rotate(92)"/><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(118)"/><rect x="-5" y="-39" width="10" height="41" rx="5" transform="rotate(151)"/><rect x="-5" y="-42" width="10" height="44" rx="5" transform="rotate(179)"/><rect x="-5" y="-37" width="10" height="39" rx="5" transform="rotate(209)"/><rect x="-5" y="-44" width="10" height="46" rx="5" transform="rotate(238)"/><rect x="-5" y="-38" width="10" height="40" rx="5" transform="rotate(268)"/><rect x="-5" y="-42" width="10" height="44" rx="5" transform="rotate(302)"/><rect x="-5" y="-36" width="10" height="38" rx="5" transform="rotate(331)"/></g></svg><svg class="logo-f" style="color:#EA4B71" viewBox="0 0 66 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><circle cx="8" cy="24" r="5.2"/><circle cx="27" cy="24" r="5.2"/><circle cx="47" cy="24" r="5.2"/><circle cx="58" cy="9" r="5.2"/><path d="M13.2 24h8.6M32.2 24h9.6M32 24c6 0 7-15 20.8-15"/></svg></span></span>
+        <span class="txt"><small>Combo · 3 cursos</small><b>Combo Dominante da IA</b><em>ChatGPT, Claude e n8n num acesso só</em><em>*Liberado em 01/01/2027</em></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+  </nav>
+
+  <a class="site" href="index.html">Ver o site completo</a>
+
+  <div class="redes">
+    <a href="https://www.instagram.com/eng.lucasmendess/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a href="https://wa.me/5581997977068" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>WhatsApp</a>
+  </div>
+  <p class="rodape">ObraIA · por Lucas Mendes · 2026</p>
+</main>
+<script>
+  const raiz = document.documentElement;
+  // Cérebro de neurônios: pontos na forma de dois hemisférios, girando devagar,
+  // com sinais laranja passando de um neurônio para outro.
+  (() => {
+    const tela = document.getElementById('cerebro');
+    const ctx = tela.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let L, A, dpr;
+    const ajustar = () => { dpr = Math.min(devicePixelRatio || 1, 2); L = innerWidth; A = innerHeight; tela.width = L * dpr; tela.height = A * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    ajustar(); addEventListener('resize', ajustar);
+
+    // Monta os pontos
+    const pts = [];
+    const N = innerWidth < 700 ? 600 : 1100;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < N; i++) {
+      const lado = i % 2 ? 1 : -1;
+      const u = rnd() * Math.PI * 2, v = Math.acos(2 * rnd() - 1);
+      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
+      const dobra = 1 + 0.07 * Math.sin(7 * u + 3 * v) * Math.sin(5 * v);
+      x *= 0.52 * dobra; y *= 0.6 * dobra; z *= 0.86 * dobra;
+      x = lado * (0.05 + Math.abs(x));
+      if (y < -0.25) y *= 0.85;
+      pts.push({ x, y: y * -1 + 0.02, z, laranja: rnd() < 0.03 });
+    }
+    // Ligações entre vizinhos próximos
+    const viz = pts.map(() => []); const lig = [];
+    for (let i = 0; i < N; i++) {
+      const d = [];
+      for (let j = 0; j < N; j++) if (i !== j) { const a = pts[i], b = pts[j]; const q = (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2; if (q < 0.018) d.push([q, j]); }
+      d.sort((p, q) => p[0] - q[0]).slice(0, 2).forEach(([, j]) => { if (i < j || !viz[j].includes(i)) { lig.push([i, j]); viz[i].push(j); viz[j].push(i); } });
+    }
+    // Sinais
+    const sinais = [];
+    const novoSinal = () => { const a = Math.floor(rnd() * N); if (viz[a].length) sinais.push({ a, b: viz[a][Math.floor(rnd() * viz[a].length)], t: 0, saltos: 6 + Math.floor(rnd() * 8) }); };
+
+    const proj = new Array(N);
+    let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / L - .5; my = e.clientY / A - .5; });
+    let corTexto = '242,240,235', quadro = 0;
+    const lerCor = () => { const c = getComputedStyle(raiz).getPropertyValue('--texto').trim(); const m = c.match(/\d+(\.\d+)?/g); if (m && m.length >= 3) corTexto = m.slice(0, 3).map(Number).map(Math.round).join(','); else if (c.startsWith('#')) { const h = c.slice(1); corTexto = [0, 2, 4].map(k => parseInt(h.substr(k, 2), 16)).join(','); } };
+
+    const desenhar = (tempo) => {
+      if (quadro++ % 6 === 0) lerCor();
+      ctx.clearRect(0, 0, L, A);
+      const estreito = L < 860;
+      const cx = estreito ? L * .5 : L * .33, cy = A * .48;
+      const R = Math.min(L * (estreito ? .62 : .36), A * .62);
+      const rolado = Math.min(scrollY / (A * .9), 1);
+      const alfaGeral = 0.8 - rolado * 0.5;
+      const giro = tempo * 0.00011 + mx * 0.6, incl = -0.28 + my * 0.25;
+      const cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(incl), si = Math.sin(incl);
+      for (let i = 0; i < N; i++) {
+        const p = pts[i];
+        let x = p.x * cg - p.z * sg, z = p.x * sg + p.z * cg;
+        let y = p.y * ci - z * si; z = p.y * si + z * ci;
+        const f = 2.6 / (2.6 + z);
+        proj[i] = { x: cx + x * R * f, y: cy + y * R * f, z, f };
+      }
+      ctx.lineWidth = .6;
+      for (const [i, j] of lig) {
+        const a = proj[i], b = proj[j];
+        const prof = (1 - (a.z + b.z) / 2) / 2;
+        ctx.strokeStyle = `rgba(${corTexto},${(0.03 + prof * 0.09) * alfaGeral})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        const a = proj[i]; const prof = (1 - a.z) / 2;
+        ctx.fillStyle = pts[i].laranja ? `rgba(242,132,58,${(0.35 + prof * 0.6) * alfaGeral})` : `rgba(${corTexto},${(0.08 + prof * 0.42) * alfaGeral})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, 0.45 + prof * 0.95 * a.f, 0, 7); ctx.fill();
+      }
+      if (!parado) {
+        if (sinais.length < 16 && rnd() < 0.18) novoSinal();
+        for (let k = sinais.length - 1; k >= 0; k--) {
+          const s = sinais[k]; s.t += 0.045;
+          if (s.t >= 1) { s.saltos--; const prox = viz[s.b].filter(n => n !== s.a); if (!s.saltos || !prox.length) { sinais.splice(k, 1); continue; } s.a = s.b; s.b = prox[Math.floor(rnd() * prox.length)]; s.t = 0; }
+          const a = proj[s.a], b = proj[s.b];
+          const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
+          ctx.strokeStyle = `rgba(242,132,58,${0.35 * alfaGeral})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = `rgba(242,132,58,${0.18 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(255,190,140,${0.95 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+        }
+        requestAnimationFrame(desenhar);
+      }
+    };
+    requestAnimationFrame(desenhar);
+    if (parado) addEventListener('scroll', () => requestAnimationFrame(desenhar), { passive:true });
+  })();
+</script>
+</body>
+</html>
