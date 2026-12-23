@@ -72,13 +72,20 @@
   .corpo { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
   .etiqueta { display:flex; justify-content:space-between; font-size:11.5px; color:var(--suave); }
   .status { display:inline-flex; align-items:center; gap:6px; }
+  /* Produtos: categoria, status e nome com mais destaque */
+  .item .etiqueta { align-items:center; gap:8px 12px; flex-wrap:wrap; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .item .status { padding:4px 10px; border-radius:999px; font-weight:600; letter-spacing:.04em; text-transform:none; font-size:11.5px; color:var(--laranja); background:color-mix(in srgb, var(--laranja) 14%, transparent); }
+  .item .status:has(.ponto.azul) { color:var(--azul); background:color-mix(in srgb, var(--azul) 16%, transparent); }
+  :root[data-tema="claro"] .item .status { color:#A84D14; }
+  .nome-produto { font-size:24px; line-height:1.1; font-weight:700; letter-spacing:-.015em; margin:14px 0 10px; padding-left:12px; border-left:4px solid var(--laranja); }
+  .item.largo .nome-produto { font-size:30px; margin:16px 0 12px; }
   .ponto { width:6px; height:6px; border-radius:50%; background:var(--laranja); }
   .ponto.azul { background:var(--azul); }
   h3 { font-size:17px; margin:10px 0 6px; font-weight:600; }
   .corpo p { font-size:14px; line-height:1.55; color:var(--suave); margin:0 0 18px; flex:1; }
   .acao { align-self:flex-start; font:inherit; font-size:13.5px; color:var(--texto); background:none; border:0; padding:0 0 2px; border-bottom:1px solid color-mix(in srgb, var(--texto) 30%, transparent); cursor:pointer; }
   .acao:hover { border-color:var(--texto); }
-  .acao.cheia { background:var(--texto); color:var(--fundo); border:0; border-radius:999px; padding:10px 18px; font-weight:600; }
+  .acao.cheia { background:var(--laranja); color:#141412; border:0; border-radius:999px; padding:10px 18px; font-weight:600; }
   .acao.muda { color:var(--suave); border-bottom-color:transparent; cursor:default; }
 
   /* Cursos, opção A: vitrine em colunas que deslizam (como no exemplo) */
@@ -88,6 +95,15 @@
   .linha-curso img { width:56px; height:56px; border-radius:10px; object-fit:cover; object-position:50% 30%; }
   .linha-curso h3 { margin:0 0 3px; font-size:16px; }
   .linha-curso p { margin:0; font-size:13.5px; color:var(--suave); line-height:1.45; }
+  .liberacao { display:block; margin-top:5px; font-size:11.5px; font-weight:500; color:var(--laranja); }
+  .linha-curso .acao.cheia { white-space:nowrap; }
+  .linha-curso.combo { border-bottom-color:color-mix(in srgb, var(--laranja) 45%, var(--linha)); }
+  .trio-mini { position:relative; width:56px; height:56px; }
+  .trio-mini img { position:absolute; top:6px; width:30px; height:44px; border-radius:7px; object-fit:cover; object-position:50% 20%; border:1.5px solid var(--fundo); }
+  .trio-mini img:nth-child(1) { left:0; transform:rotate(-8deg); }
+  .trio-mini img:nth-child(2) { left:13px; top:2px; z-index:2; }
+  .trio-mini img:nth-child(3) { left:26px; transform:rotate(8deg); }
+  .selo-combo { display:inline-block; vertical-align:2px; margin-left:8px; font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#141412; background:var(--laranja); border-radius:999px; padding:3px 8px; }
   .colunas { display:grid; grid-template-columns:1fr 1fr; gap:12px; height:500px; overflow:hidden;
              -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
   .coluna { display:flex; flex-direction:column; gap:12px; animation:sobe-coluna 26s linear infinite; }
@@ -111,7 +127,6 @@
   dialog[open] { animation:sobe .35s ease; }
   @keyframes sobe { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   .form { padding:26px 28px 28px; }
-  .aviso-modelo { font-size:11.5px; color:var(--laranja); border:1px dashed rgba(242,132,58,.5); border-radius:8px; padding:7px 10px; margin-bottom:18px; line-height:1.45; }
   .form-topo { display:flex; justify-content:space-between; align-items:flex-start; }
   .fechar:focus:not(:focus-visible) { outline:none; }
   .fechar { background:none; border:0; color:var(--suave); font-size:24px; line-height:1; cursor:pointer; padding:0 0 0 12px; }
@@ -137,7 +152,7 @@
   .so-grupo, .so-individual { display:none; }
   [data-tipo="grupo"] .so-grupo, [data-tipo="individual"] .so-individual { display:block; }
   [data-tipo="grupo"] .opcoes.so-grupo, [data-tipo="individual"] .opcoes.so-individual { display:flex; }
-  .enviar { width:100%; margin-top:24px; height:46px; border:0; border-radius:999px; background:var(--texto); color:var(--fundo); font:inherit; font-weight:600; font-size:15px; cursor:pointer; }
+  .enviar { width:100%; margin-top:24px; height:46px; border:0; border-radius:999px; background:var(--laranja); color:#141412; font:inherit; font-weight:600; font-size:15px; cursor:pointer; }
   .pote { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
   .erro a { color:inherit; text-decoration:underline; }
   .nota { font-size:12.5px; color:var(--suave); text-align:center; margin:12px 0 0; }
@@ -229,7 +244,8 @@
   .funcoes { list-style:none; margin:4px 0 18px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; max-width:560px; }
   .funcoes li { font-size:13.5px; line-height:1.5; color:var(--suave); padding-left:14px; border-left:2px solid var(--azul); }
   .funcoes b { display:block; color:var(--texto); font-size:14.5px; font-weight:600; margin-bottom:2px; }
-  .selos { font-size:12.5px; color:var(--suave); margin:0 0 18px; }
+  .selos { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--suave); margin:0 0 20px; }
+  .selos span::before { content:'✓'; color:var(--azul); margin-right:6px; font-weight:600; }
   .item.largo { display:grid; grid-template-columns:1fr 1fr; }
   .item.largo:hover { transform:none; }
   .item.largo .corpo { padding:32px 36px; justify-content:center; }
@@ -255,6 +271,14 @@
     .item.largo { grid-template-columns:1fr; }
     .capa.motor, .capa.obraia { min-height:0; padding:28px 20px; }
     .funcoes { grid-template-columns:1fr; }
+    .filtros { flex-wrap:wrap; gap:8px; padding-top:18px; }
+    .filtros button { border-color:var(--linha); padding:8px 14px; }
+    .linha-curso { grid-template-columns:56px 1fr; align-items:start; gap:6px 14px; }
+    .linha-curso > .acao { grid-column:2; justify-self:start; margin-top:6px; }
+    .linha-curso p { font-size:14px; }
+    .item.largo .nome-produto { font-size:28px; }
+    .corpo p { font-size:15px; }
+    .item .acao.cheia { align-self:stretch; text-align:center; padding:13px 18px; font-size:15px; }
     .etapa { grid-template-columns:62px 1fr 48px 12px; gap:8px; }
     .item.largo .corpo { padding:22px 20px 24px; }
     .form { padding:22px 20px 24px; }
@@ -333,9 +357,10 @@
         <div class="titulo-secao"><h2>Cursos</h2></div>
         <p class="descricao-secao">Aulas gravadas, uma ferramenta por curso. Você assiste quando der e aplica no mesmo dia.</p>
         <div class="lista-cursos">
-          <div class="linha-curso"><img src="img/curso-claude.jpg" alt="Lucas apresentando o Claude"><div><h3>Claude do zero ao avançado</h3><p>Do básico ao avançado, para ganhar tempo e dinheiro com o Claude.</p></div><a class="acao" href="curso-claude.html">Ver curso</a></div>
-          <div class="linha-curso"><img src="img/curso-n8n.jpg" alt="Lucas apresentando o n8n"><div><h3>Automações com n8n</h3><p>Automações e agentes de IA, do zero ao avançado, sem programar.</p></div><a class="acao" href="curso-n8n.html">Ver curso</a></div>
-          <div class="linha-curso"><img src="img/curso-chatgpt.jpg" alt="Lucas apresentando o ChatGPT"><div><h3>ChatGPT do zero ao avançado</h3><p>Domine a ferramenta e potencialize os seus resultados.</p></div><a class="acao" href="curso-chatgpt.html">Ver curso</a></div>
+          <div class="linha-curso"><img src="img/curso-claude.jpg" alt="Lucas apresentando o Claude"><div><h3>Claude do zero ao avançado*</h3><p>Do básico ao avançado, para ganhar tempo e dinheiro com o Claude.</p><small class="liberacao">*Curso liberado em 01/01/2027</small></div><a class="acao cheia" href="curso-claude.html">Ver curso</a></div>
+          <div class="linha-curso"><img src="img/curso-n8n.jpg" alt="Lucas apresentando o n8n"><div><h3>Automações com n8n*</h3><p>Automações e agentes de IA, do zero ao avançado, sem programar.</p><small class="liberacao">*Curso liberado em 01/01/2027</small></div><a class="acao cheia" href="curso-n8n.html">Ver curso</a></div>
+          <div class="linha-curso"><img src="img/curso-chatgpt.jpg" alt="Lucas apresentando o ChatGPT"><div><h3>ChatGPT do zero ao avançado*</h3><p>Domine a ferramenta e potencialize os seus resultados.</p><small class="liberacao">*Curso liberado em 01/01/2027</small></div><a class="acao cheia" href="curso-chatgpt.html">Ver curso</a></div>
+          <div class="linha-curso combo"><div class="trio-mini" aria-hidden="true"><img src="img/curso-chatgpt.jpg" alt=""><img src="img/curso-claude.jpg" alt=""><img src="img/curso-n8n.jpg" alt=""></div><div><h3>Combo Dominante da IA*<span class="selo-combo">3 cursos</span></h3><p>ChatGPT, Claude e n8n juntos, num acesso só.</p><small class="liberacao">*Cursos liberados em 01/01/2027</small></div><a class="acao cheia" href="combo-dominante-ia.html">Ver o combo</a></div>
         </div>
       </div>
       <div class="colunas" aria-hidden="true">
@@ -368,7 +393,7 @@
       </div>
       <div class="corpo">
         <div class="etiqueta"><span>Ferramenta · orçamento e gestão de obra</span><span class="status"><i class="ponto azul"></i>Disponível</span></div>
-        <h3>ObraIA</h3>
+        <h3 class="nome-produto">ObraIA</h3>
         <p>Do PDF do projeto ao orçamento pronto, e do orçamento à obra acompanhada. O ObraIA monta a EAP, o quantitativo e o orçamento com a tabela SINAPI oficial do estado que você escolher, ou com a sua composição própria. Depois, mostra o avanço real de cada obra. Tudo no mesmo lugar, sem várias planilhas.</p>
         <ul class="funcoes">
           <li><b>Quantificar</b><span>Quantitativo por disciplina em minutos, direto da planta em PDF.</span></li>
@@ -376,7 +401,7 @@
           <li><b>Monitorar</b><span>Avanço físico e financeiro, curva S e cronograma na mesma tela.</span></li>
           <li><b>Revisar</b><span>Um auditor cruza cotas, áreas e vãos e lista as pendências do projeto.</span></li>
         </ul>
-        <p class="selos">7 dias de garantia · Cancele quando quiser · Você confere e assina</p>
+        <p class="selos"><span>7 dias de garantia</span><span>Cancele quando quiser</span><span>Você confere e assina</span></p>
         <a class="acao cheia" href="obraia.html">Conhecer o ObraIA →</a>
       </div>
     </article>
@@ -397,7 +422,7 @@
         </div>
         <div class="corpo">
           <div class="etiqueta"><span>Time de agentes</span><span class="status"><i class="ponto"></i>Em breve</span></div>
-          <h3>Prumo</h3>
+          <h3 class="nome-produto">Prumo</h3>
           <p>Um time de agentes completo, da elaboração da proposta à entrega do projeto, passando por planejamento, execução e monitoramento da obra.</p>
           <span class="acao muda">Em breve</span>
         </div>
@@ -406,7 +431,7 @@
         <div class="capa"><video muted loop playsinline preload="metadata" src="https://videos.pexels.com/video-files/8293311/8293311-sd_540_960_25fps.mp4"></video></div>
         <div class="corpo">
           <div class="etiqueta"><span>Pacote de skills</span><span class="status"><i class="ponto"></i>Em breve</span></div>
-          <h3>Canteiro</h3>
+          <h3 class="nome-produto">Canteiro</h3>
           <p>Todas as skills de planejamento, gestão e monitoramento de obra. Um único arquivo, várias soluções.</p>
           <span class="acao muda">Em breve</span>
         </div>
@@ -427,7 +452,7 @@
       </div>
       <div class="corpo">
         <div class="etiqueta"><span>Time de agentes</span><span class="status"><i class="ponto"></i>Em breve</span></div>
-        <h3>Motor de conteúdo</h3>
+        <h3 class="nome-produto">Motor de conteúdo</h3>
         <p>Quinze agentes que trabalham como uma agência de marketing dentro do seu computador. Você pede um vídeo ou uma campanha; eles pesquisam o mercado, escrevem o roteiro, criam posts e vídeos e revisam tudo antes de publicar.</p>
         <ul class="papeis" aria-label="Quem faz parte do time">
           <li>Pesquisa de mercado</li><li>Estratégia</li><li>Roteiro e copy</li><li>Imagem</li><li>Vídeo e motion</li><li>Social media</li><li>Tráfego pago</li><li>Páginas</li><li>Revisão final</li>
@@ -447,7 +472,6 @@
 
 <dialog id="triagem" aria-labelledby="triagem-titulo">
   <form class="form" id="form-triagem" data-tipo="individual" novalidate>
-    <div class="aviso-modelo" id="aviso-modelo">Modo de teste: as respostas ainda não vão para a planilha.</div>
     <div class="form-topo">
       <div class="sobretitulo" id="triagem-produto">Mentoria individual</div>
       <button type="button" class="fechar" aria-label="Fechar" data-fechar>×</button>
@@ -646,7 +670,6 @@
       .catch(() => { document.querySelector('[data-erro="envio"]').innerHTML = 'Não consegui enviar. Tente de novo ou fale comigo pelo <a href="https://wa.me/5581997977068" target="_blank" rel="noopener">WhatsApp</a>.'; })
       .finally(() => { botao.disabled = false; botao.textContent = 'Enviar'; });
   });
-  document.getElementById('aviso-modelo').hidden = !!ENDERECO_PLANILHA;
 
   // Cérebro de neurônios: pontos na forma de dois hemisférios, girando devagar,
   // com sinais laranja passando de um neurônio para outro.

@@ -37,7 +37,7 @@
   .acoes-topo { display:flex; align-items:center; gap:20px; }
   .voltar { font-size:14px; color:var(--suave); }
   .voltar:hover { color:var(--texto); }
-  .mini { font-size:13.5px; font-weight:600; background:var(--texto); color:var(--fundo); border-radius:999px; padding:9px 16px; opacity:0; transform:translateY(-4px); pointer-events:none; transition:opacity .3s, transform .3s; }
+  .mini { font-size:13.5px; font-weight:600; background:var(--laranja); color:#141412; border-radius:999px; padding:9px 16px; opacity:0; transform:translateY(-4px); pointer-events:none; transition:opacity .3s, transform .3s; }
   .barra.rolou .mini { opacity:1; transform:none; pointer-events:auto; }
 
   .sobretitulo { font-size:11px; letter-spacing:.18em; color:var(--suave); text-transform:uppercase; }
@@ -63,7 +63,7 @@
   .abertura h1 { margin-top:22px; }
   .abertura p.lead { color:var(--suave); font-size:18px; line-height:1.6; max-width:520px; margin:24px 0 32px; }
   .botoes { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
-  .botao { display:inline-flex; align-items:center; gap:10px; background:var(--texto); color:var(--fundo); border-radius:999px; padding:15px 26px; font-weight:600; font-size:15px; transition:transform .2s, box-shadow .3s; box-shadow:0 0 0 0 rgba(242,132,58,0); }
+  .botao { display:inline-flex; align-items:center; gap:10px; background:var(--laranja); color:#141412; border-radius:999px; padding:15px 26px; font-weight:600; font-size:15px; transition:transform .2s, box-shadow .3s; box-shadow:0 0 0 0 rgba(242,132,58,0); }
   .botao:hover { transform:translateY(-1px); box-shadow:0 8px 30px -8px rgba(242,132,58,.55); }
   .botao svg { flex:none; transition:transform .2s; }
   .botao:hover svg { transform:translateX(3px); }
@@ -216,6 +216,7 @@
   .oferta li { font-size:15.5px; line-height:1.45; padding-left:28px; position:relative; }
   .oferta li::before { content:'✓'; position:absolute; left:0; color:var(--laranja); }
   .oferta .botao { width:100%; justify-content:center; font-size:16px; padding:17px 24px; }
+  .oferta .liberacao { text-align:center; font-size:13px; font-weight:600; color:var(--laranja); margin:16px 0 0; }
   .oferta .miudo { text-align:center; font-size:13px; color:var(--suave); margin:14px 0 0; }
   .garantia { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; max-width:760px; margin:56px auto 0; }
   .garantia svg { width:170px; height:170px; display:block; }
@@ -495,7 +496,7 @@
   <section id="inscricao" data-secao-tema="escuro">
     <div class="centro surge"><h2>Comece agora</h2><p class="intro">Tudo o que está incluído no curso.</p></div>
     <div class="oferta surge">
-      <div class="oferta-topo"><svg class="logo-f " viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(0)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(60)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(120)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(180)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(240)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(300)"/></g></svg><div><small>Curso completo</small><h3>ChatGPT do zero ao avançado</h3></div></div>
+      <div class="oferta-topo"><svg class="logo-f " viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(0)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(60)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(120)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(180)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(240)"/><rect x="-3" y="-41" width="22" height="50" rx="11" transform="rotate(300)"/></g></svg><div><small>Curso completo</small><h3>ChatGPT do zero ao avançado*</h3></div></div>
       <ul>
         <li>16 módulos, do primeiro pedido ao modo agente</li>
         <li>4 trilhas: dia a dia, criação, GPTs e resultado</li>
@@ -505,6 +506,7 @@
         <li>Garantia incondicional de 7 dias</li>
       </ul>
       <a class="botao laranja" data-inscricao href="https://pay.kiwify.com.br/2P5u0f4" target="_blank" rel="noopener">Fazer minha inscrição<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="liberacao">*Curso liberado em 01/01/2027</p>
       <p class="miudo">Valor e formas de pagamento na próxima etapa.</p>
     </div>
     <div class="garantia surge">
