@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Área do aluno · ObraIA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -27 124 124'%3E%3Crect x='-12' y='-27' width='124' height='124' rx='26' fill='%230E0E0D'/%3E%3Cpath d='M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z' fill='%23F2F0EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme:dark; --fundo:#0E0E0D; --cartao:#161615; --cartao2:#1D1D1B; --texto:#F2F0EB; --suave:#A9A59D; --linha:color-mix(in srgb, var(--tinta) 9%, transparent); --laranja:#F2843A; --azul:#8FB2E8; --sobre:#141412; --corpo:#CFCCC4; --tinta:#fff; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; min-height:100vh; background:var(--fundo); color:var(--texto); font-family:'Instrument Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  h1, h2, h3 { text-wrap:balance; letter-spacing:-.02em; margin:0; }
+  p { margin:0; line-height:1.65; color:var(--corpo); text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+  button, input { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--laranja); outline-offset:3px; }
+  .aviso-modelo { position:relative; z-index:2; background:color-mix(in srgb, var(--laranja) 14%, var(--fundo)); border-bottom:1px solid color-mix(in srgb, var(--laranja) 35%, transparent); color:var(--texto); font-size:12.5px; text-align:center; padding:7px 16px; }
+
+  .marca { display:inline-flex; align-items:center; gap:9px; font-size:20px; text-decoration:none; }
+  .marca .ondas { fill:var(--texto); display:block; width:28px; height:20px; }
+  .marca .o { font-weight:700; }
+  .marca .ia { font-weight:600; font-size:.74em; letter-spacing:.12em; margin-left:.22em; color:var(--suave); }
+
+  .botao { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; border-radius:999px; border:1px solid var(--laranja); background:var(--laranja); color:var(--sobre); font-weight:600; font-size:15px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .botao:hover { filter:brightness(1.07); }
+  .botao.linha { background:transparent; color:var(--texto); border-color:color-mix(in srgb, var(--tinta) 20%, transparent); }
+  .botao.linha:hover { border-color:var(--laranja); }
+  .etiqueta { font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--laranja); font-weight:600; }
+  .miudo { font-size:13.5px; color:var(--suave); }
+  .trilho { height:6px; border-radius:99px; background:color-mix(in srgb, var(--tinta) 9%, transparent); overflow:hidden; }
+  .trilho i { display:block; height:100%; background:var(--laranja); border-radius:99px; }
+
+  /* Entrar */
+  #cerebro { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  .entrar { position:relative; z-index:1; min-height:calc(100vh - 66px); max-width:1060px; margin:0 auto; display:grid; grid-template-columns:1fr 400px; align-items:center; gap:64px; padding:40px 24px; }
+  .entrar .apresenta h1 { font-size:46px; line-height:1.08; margin:30px 0 16px; }
+  .entrar .apresenta p { max-width:430px; font-size:17px; }
+  .selos { display:flex; gap:10px; margin-top:28px; }
+  .caixa { background:color-mix(in srgb, var(--cartao) 93%, transparent); border:1px solid var(--linha); border-radius:22px; padding:32px 28px; backdrop-filter:blur(8px); }
+  .caixa h2 { font-size:24px; margin-bottom:12px; }
+  .caixa label { display:block; font-size:13.5px; font-weight:600; margin:22px 0 8px; }
+  .caixa input { width:100%; min-height:48px; border-radius:12px; border:1px solid color-mix(in srgb, var(--tinta) 14%, transparent); background:var(--cartao2); padding:0 14px; }
+  .caixa .botao { width:100%; margin-top:14px; }
+  .erro { color:#F59A7A; font-size:13.5px; margin-top:8px; }
+  .ajuda { display:grid; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--linha); font-size:14px; color:var(--suave); text-align:center; }
+  .ajuda a { color:var(--texto); text-underline-offset:3px; }
+
+  /* Estrutura */
+  header.barra { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--linha); }
+  header.barra .dentro { max-width:1180px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  header.barra nav { display:flex; align-items:center; gap:20px; font-size:14px; }
+  header.barra nav a { text-decoration:none; color:var(--suave); }
+  header.barra nav a:hover, header.barra nav a[aria-current] { color:var(--texto); }
+  .perfil { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--cartao2); border:1px solid var(--linha); font-weight:700; font-size:14px; color:var(--azul); }
+  .wrap { max-width:1180px; margin:0 auto; padding:36px 20px 56px; }
+  .secao { margin-top:44px; }
+  .secao > h2 { font-size:20px; margin-bottom:16px; }
+  .caminho { font-size:13.5px; color:var(--suave); margin-bottom:18px; }
+  .caminho a { text-underline-offset:3px; }
+
+  /* Capa de curso */
+  .capa { position:relative; display:grid; place-items:center; aspect-ratio:16/9; overflow:hidden; color:var(--cor);
+    background:radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--cor) 42%, transparent), transparent 62%), linear-gradient(160deg, var(--cartao2), var(--cartao)); }
+  .capa .logo-f { width:64px; height:64px; color:var(--cor); }
+  .capa .ondas { position:absolute; right:14px; bottom:12px; width:28px; height:20px; fill:rgba(242,240,235,.28); }
+
+  /* Início */
+  .ola h1 { font-size:34px; margin-bottom:10px; }
+  .ola p { max-width:620px; }
+  .liberacao { margin-top:10px; }
+  .retomar { margin-top:28px; display:grid; grid-template-columns:320px 1fr; border-radius:22px; overflow:hidden; background:var(--cartao); border:1px solid color-mix(in srgb, var(--laranja) 35%, transparent); }
+  .retomar .capa { aspect-ratio:auto; min-height:190px; text-decoration:none; }
+  .retomar .capa .logo-f { opacity:.35; }
+  .retomar .bola { position:absolute; inset:0; margin:auto; }
+  .retomar .texto { padding:26px 28px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; }
+  .retomar h2 { font-size:22px; line-height:1.25; }
+  .retomar .botao { margin-top:8px; }
+  .bola { width:58px; height:58px; border-radius:50%; background:var(--laranja); color:var(--sobre); display:grid; place-items:center; }
+  .grade { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .curso { display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--cartao); border:1px solid var(--linha); }
+  .curso .corpo { display:flex; flex-direction:column; gap:12px; padding:20px; flex:1; }
+  .curso h3 { font-size:18px; line-height:1.3; }
+  .curso .botao { margin-top:auto; }
+  .oferta { display:grid; grid-template-columns:240px 1fr auto; align-items:center; gap:24px; border-radius:20px; overflow:hidden; border:1px dashed color-mix(in srgb, var(--tinta) 16%, transparent); padding-right:24px; }
+  .oferta h3 { font-size:18px; margin-bottom:6px; }
+  .oferta p { max-width:520px; }
+  .duvida { display:flex; align-items:center; gap:16px; padding:20px 22px; border-radius:20px; background:var(--cartao); border:1px solid var(--linha); }
+  .duvida img { width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none; }
+  .duvida .meio { flex:1; }
+  .duvida b { display:block; margin-bottom:2px; }
+
+  /* Página do curso */
+  .heroi { display:grid; grid-template-columns:420px 1fr; gap:32px; align-items:center; }
+  .heroi .capa { border-radius:20px; border:1px solid var(--linha); }
+  .heroi h1 { font-size:32px; line-height:1.15; margin:10px 0 12px; }
+  .heroi .trilho { max-width:420px; margin:18px 0 8px; }
+  .heroi .botao { margin-top:18px; }
+  .modulo { border:1px solid var(--linha); border-radius:20px; background:var(--cartao); margin-bottom:12px; overflow:hidden; }
+  .modulo summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:center; padding:20px 22px; }
+  .modulo summary::-webkit-details-marker { display:none; }
+  .modulo summary h3 { font-size:18px; margin-top:6px; }
+  .modulo summary .miudo { white-space:nowrap; }
+  .modulo summary p { grid-column:1 / -1; font-size:14.5px; }
+  .modulo ol { list-style:none; margin:0; padding:0; border-top:1px solid var(--linha); }
+  .modulo ol a { display:grid; grid-template-columns:24px 1fr auto; gap:14px; align-items:center; padding:14px 22px; text-decoration:none; font-size:15px; }
+  .modulo ol li + li a { border-top:1px solid var(--linha); }
+  .modulo ol a:hover { background:color-mix(in srgb, var(--tinta) 3%, transparent); }
+  .ver { color:var(--laranja); font-size:13.5px; font-weight:600; }
+  .marcador { width:22px; height:22px; border-radius:50%; border:1px solid color-mix(in srgb, var(--tinta) 25%, transparent); display:grid; place-items:center; font-size:11px; color:var(--suave); }
+  .feita .marcador { background:var(--laranja); border-color:var(--laranja); color:var(--sobre); font-weight:700; }
+
+  /* Aula */
+  .aula { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; align-items:start; }
+  .player { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; border:1px solid var(--linha); background:#050505; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .player .centro { position:absolute; inset:0 0 46px; display:grid; place-content:center; justify-items:center; gap:14px; background:radial-gradient(circle at 50% 45%, #22201D, #0A0A0A 70%); }
+  .player .controles { position:absolute; left:0; right:0; bottom:0; height:46px; display:flex; align-items:center; gap:14px; padding:0 16px; background:#101010; color:var(--suave); font-size:12.5px; }
+  .player .controles .trilho { flex:1; height:4px; }
+  .titulo-aula { margin-top:22px; }
+  .titulo-aula h1 { font-size:27px; line-height:1.2; margin-top:8px; }
+  .acoes { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 28px; }
+  .acoes .fim { margin-left:auto; display:flex; gap:10px; }
+  .abas { display:flex; gap:4px; border-bottom:1px solid var(--linha); }
+  .abas button { background:none; border:0; border-bottom:2px solid transparent; padding:12px 14px; cursor:pointer; color:var(--suave); font-size:14.5px; font-weight:600; }
+  .abas button[aria-selected="true"] { color:var(--texto); border-bottom-color:var(--laranja); }
+  .painel { padding:20px 0; }
+  .painel .botao { margin-top:14px; }
+  .arquivo { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:14px; padding:14px 16px; border-radius:14px; border:1px solid var(--linha); background:var(--cartao); font-size:14.5px; }
+  .arquivo span:last-child { color:var(--suave); font-size:13px; }
+  .indice { background:var(--cartao); border:1px solid var(--linha); border-radius:20px; overflow:hidden; position:sticky; top:76px; max-height:calc(100vh - 96px); overflow-y:auto; }
+  .indice .resumo { padding:18px; border-bottom:1px solid var(--linha); }
+  .indice .resumo b { display:block; font-size:15px; margin-bottom:10px; }
+  .indice .resumo small { display:block; margin-top:8px; }
+  .indice details + details { border-top:1px solid var(--linha); }
+  .indice summary { cursor:pointer; padding:14px 18px; font-size:13.5px; font-weight:600; }
+  .indice ol { list-style:none; margin:0; padding:0 8px 10px; }
+  .indice a { display:grid; grid-template-columns:22px 1fr; gap:10px; align-items:start; padding:10px; border-radius:12px; text-decoration:none; font-size:14px; line-height:1.4; }
+  .indice a:hover { background:color-mix(in srgb, var(--tinta) 4%, transparent); }
+  .indice a[aria-current] { background:color-mix(in srgb, var(--laranja) 13%, transparent); }
+
+  /* Seletor de modelo */
+  .modelos { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:28px; padding:8px; border-radius:999px; background:var(--cartao); border:1px solid var(--linha); width:max-content; max-width:100%; }
+  .modelos span { font-size:13px; color:var(--suave); padding:0 8px; }
+  .modelos button, .cursos-abas button { border:0; border-radius:999px; background:none; min-height:38px; padding:0 16px; cursor:pointer; font-size:14px; font-weight:600; color:var(--suave); }
+  .modelos button[aria-pressed="true"] { background:var(--laranja); color:var(--sobre); }
+  .pct { font-variant-numeric:tabular-nums; }
+
+  /* A: painel */
+  .duo { display:grid; grid-template-columns:340px 1fr; gap:16px; margin-top:24px; }
+  .quadro { background:var(--cartao); border:1px solid var(--linha); border-radius:20px; padding:24px; }
+  .geral { display:flex; align-items:center; gap:20px; }
+  .anel { position:relative; width:128px; height:128px; flex:none; }
+  .anel svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .anel b { position:absolute; inset:0; display:grid; place-items:center; font-size:30px; }
+  .geral strong { display:block; font-size:17px; margin-bottom:4px; }
+  .seguinte { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:8px; border-color:color-mix(in srgb, var(--laranja) 35%, transparent); }
+  .seguinte h2 { font-size:22px; }
+  .seguinte .botao { margin-top:8px; }
+  .linha-curso { display:grid; grid-template-columns:1fr 1.2fr; gap:28px; margin-bottom:14px; }
+  .linha-curso .topo { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .icone { width:46px; height:46px; flex:none; border-radius:13px; display:grid; place-items:center; color:var(--cor); background:color-mix(in srgb, var(--cor) 15%, transparent); border:1px solid color-mix(in srgb, var(--cor) 38%, transparent); }
+  .icone .logo-f { width:25px; height:25px; color:var(--cor); }
+  .linha-curso h3 { font-size:18px; line-height:1.3; }
+  .grande { font-size:34px; font-weight:700; display:block; margin-bottom:8px; }
+  .por-trilha { display:grid; gap:14px; align-content:center; }
+  .por-trilha div.item { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:14px; }
+  .por-trilha .trilho { grid-column:1 / -1; }
+  .por-trilha small { color:var(--suave); }
+
+  @media (max-width:980px) {
+    .duo, .linha-curso { grid-template-columns:1fr; }
+    .destaque { padding:28px 22px; }
+    .destaque > .logo-f { width:90px; height:90px; right:16px; top:28px; transform:none; }
+    .destaque h1 { font-size:27px; }
+  }
+  @media (max-width:600px) {
+    .modelos { border-radius:18px; width:auto; }
+    .modelos span { width:100%; }
+    .modelos button { flex:1; padding:0 8px; }
+    .geral { gap:16px; }
+    .anel { width:104px; height:104px; }
+    .seguinte .botao, .destaque .botao { width:100%; }
+    .fileira { grid-auto-columns:200px; }
+    .agora .cartao-aula { flex-direction:column; align-items:stretch; }
+  }
+
+  /* Aparência */
+  .temas { display:grid; grid-template-columns:repeat(3, auto); gap:4px; padding:4px; border-radius:12px; background:var(--fundo); border:1px solid var(--linha); }
+  .temas button { border:0; border-radius:9px; background:none; min-height:34px; padding:0 10px; cursor:pointer; font-size:13px; font-weight:600; color:var(--suave); }
+  .temas button[aria-pressed="true"] { background:var(--laranja); color:var(--sobre); }
+  .canto { position:relative; z-index:2; display:flex; justify-content:flex-end; padding:12px 16px 0; }
+  .canto .temas { background:var(--cartao); }
+  .conta { position:relative; }
+  .conta summary { list-style:none; cursor:pointer; }
+  .conta summary::-webkit-details-marker { display:none; }
+  .menu { position:absolute; right:0; top:44px; width:264px; display:grid; gap:10px; padding:16px; border-radius:16px; background:var(--cartao); border:1px solid var(--linha); box-shadow:0 18px 40px rgba(0,0,0,.28); }
+  .menu .quem { font-weight:600; }
+  .menu .rotulo { font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); }
+  header.barra .menu a { padding-top:10px; border-top:1px solid var(--linha); color:var(--texto); }
+
+  .menu .quem { overflow-wrap:anywhere; }
+  .sair { background:none; border:0; border-top:1px solid var(--linha); padding:10px 0 0; text-align:left; cursor:pointer; font-size:14px; }
+
+  .esqueci { display:block; width:100%; margin-top:14px; background:none; border:0; cursor:pointer; font-size:13.5px; color:var(--suave); text-decoration:underline; text-underline-offset:3px; }
+  .senha { max-width:420px; margin:0 auto; }
+  .senha h1 { font-size:28px; margin-bottom:12px; }
+  .senha label { display:block; font-size:13.5px; font-weight:600; margin:18px 0 8px; }
+  .senha input { width:100%; min-height:48px; border-radius:12px; border:1px solid var(--linha); background:var(--cartao2); padding:0 14px; }
+  .senha .botao { width:100%; margin-top:16px; }
+
+  footer { max-width:1180px; margin:0 auto; padding:24px 20px 40px; border-top:1px solid var(--linha); font-size:13px; color:var(--suave); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+  @media (max-width:980px) {
+    .entrar { grid-template-columns:1fr; max-width:440px; gap:28px; align-content:center; }
+    .entrar .apresenta { text-align:center; }
+    .entrar .apresenta h1 { font-size:32px; margin:20px 0 12px; }
+    .entrar .apresenta p { font-size:15.5px; text-align:center; margin:0 auto; }
+    .selos { justify-content:center; margin-top:18px; }
+    .grade { grid-template-columns:1fr 1fr; }
+    .aula, .heroi { grid-template-columns:1fr; }
+    .indice { position:static; max-height:none; }
+    .retomar { grid-template-columns:1fr; }
+    .retomar .capa { min-height:0; aspect-ratio:16/8; }
+    .oferta { grid-template-columns:1fr; padding:0 0 20px; gap:16px; }
+    .oferta > div:not(.capa) { padding:0 20px; }
+    .oferta .botao { margin:0 20px; }
+  }
+  @media (max-width:600px) {
+    .wrap { padding:24px 16px 44px; }
+    .grade { grid-template-columns:1fr; }
+    .ola h1 { font-size:29px; }
+    .heroi h1 { font-size:27px; }
+    .heroi .botao { width:100%; }
+    .retomar .texto { padding:20px; }
+    .retomar .botao { width:100%; }
+    .duvida { flex-direction:column; align-items:stretch; text-align:left; }
+    .titulo-aula h1 { font-size:23px; }
+    .acoes > .botao { width:100%; }
+    .acoes .fim { margin-left:0; width:100%; }
+    .acoes .fim .botao { flex:1; padding:0 10px; }
+    .modulo ol a { padding:14px 18px; grid-template-columns:24px 1fr; }
+    .modulo ol .ver { display:none; }
+    .modulo summary { padding:18px; }
+    .player .bola { width:48px; height:48px; }
+    .player .centro { gap:8px; }
+    header.barra nav { gap:14px; }
+  }
+
+  :root[data-cor="azul"] { --laranja:#8FB2E8; --sobre:#0D1626; }
+  :root[data-cor="escuro"] { color-scheme:light; --fundo:#ECEDEF; --cartao:#E1E3E7; --cartao2:#F6F7F8; --texto:#12161D; --suave:#4F5662; --linha:rgba(0,0,0,.1); --laranja:#1E3A8A; --azul:#1E3A8A; --sobre:#fff; --corpo:#2E3440; --tinta:#000; }
+  :root[data-cor="escuro"] .player { color:#A9A59D; }
+  :root[data-cor="escuro"] .player .miudo, :root[data-cor="escuro"] .player .controles { color:#A9A59D; }
+</style>
+<script>
+  const APARENCIA = (() => {
+    const claroNoAparelho = matchMedia('(prefers-color-scheme: light)');
+    const raiz = document.documentElement;
+    const ler = () => { try { const v = localStorage.getItem('obraia_aparencia'); return ['dia', 'noite', 'auto'].includes(v) ? v : 'auto'; } catch (e) { return 'auto'; } };
+    let escolha = ler();
+    const pintar = () => {
+      const dia = escolha === 'dia' || (escolha === 'auto' && claroNoAparelho.matches);
+      raiz.dataset.cor = dia ? 'escuro' : 'azul';
+      raiz.dataset.tema = dia ? 'claro' : 'escuro';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dia ? '#ECEDEF' : '#0E0E0D';
+      document.querySelectorAll('[data-tema-opcao]').forEach(b => b.setAttribute('aria-pressed', b.dataset.temaOpcao === escolha));
+    };
+    claroNoAparelho.addEventListener('change', pintar);
+    addEventListener('DOMContentLoaded', pintar);
+    addEventListener('click', e => {
+      const b = e.target.closest('[data-tema-opcao]');
+      if (b) { escolha = b.dataset.temaOpcao; try { localStorage.setItem('obraia_aparencia', escolha); } catch (x) {} pintar(); return; }
+      const menu = document.querySelector('details.conta[open]');
+      if (menu && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
+    });
+    addEventListener('keydown', e => { const menu = document.querySelector('details.conta[open]'); if (menu && e.key === 'Escape') menu.open = false; });
+    pintar();
+    return { pintar };
+  })();
+</script>
+</head>
+<body>
+
+<div id="tela-entrar">
+  <canvas id="cerebro" aria-hidden="true"></canvas>
+  <div class="canto"><div class="temas" role="group" aria-label="Aparência"><button type="button" data-tema-opcao="dia" aria-pressed="false">Dia</button><button type="button" data-tema-opcao="noite" aria-pressed="false">Noite</button><button type="button" data-tema-opcao="auto" aria-pressed="false">Automático</button></div></div>
+  <main class="entrar">
+    <div class="apresenta">
+      <a class="marca" href="https://obraia.ia.br/" aria-label="ObraIA: ir para o site"><svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg><span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span></a>
+      <h1>Área do aluno</h1>
+      <p>Aqui ficam as aulas de Claude, ChatGPT e n8n. Assista no computador ou no celular e marque o que já viu.</p>
+      <div class="selos" id="selos" aria-hidden="true"></div>
+    </div>
+    <div class="caixa">
+      <h2 id="titulo-entrar">Entrar</h2>
+      <form id="form-entrar" novalidate>
+        <p>Entre com o e-mail da compra e a senha que mandei para você.</p>
+        <label for="email">Seu e-mail</label>
+        <input id="email" type="email" autocomplete="email" placeholder="maria@email.com">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password">
+        <div class="erro" id="erro-email" role="alert"></div>
+        <button class="botao" type="submit">Entrar</button>
+        <button type="button" class="esqueci" id="pedir-link">Esqueci a senha: receber um link no e-mail</button>
+      </form>
+      <div id="enviado" hidden>
+        <p>Se <b id="para"></b> tiver uma compra, o link chega em alguns minutos. Olhe também a caixa de spam.</p>
+        <button type="button" class="botao linha" id="outro">Usar outro e-mail</button>
+      </div>
+      <div class="ajuda">
+        <span>Ainda não é aluno? <a href="https://obraia.ia.br/">Conheça os cursos</a></span>
+        <span>Não conseguiu entrar? <a href="https://wa.me/5581997977068" target="_blank" rel="noopener">Me chame no WhatsApp</a></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="tela-dentro" hidden>
+  <header class="barra">
+    <div class="dentro">
+      <a class="marca" href="#cursos" aria-label="ObraIA: início"><svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg><span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span></a>
+      <nav>
+        <a href="#cursos" id="nav-cursos">Meus cursos</a>
+        <details class="conta">
+          <summary class="perfil" aria-label="Sua conta" id="inicial"></summary>
+          <div class="menu">
+            <span class="quem" id="quem"></span>
+            <span class="rotulo">Aparência</span>
+            <div class="temas" role="group" aria-label="Aparência"><button type="button" data-tema-opcao="dia" aria-pressed="false">Dia</button><button type="button" data-tema-opcao="noite" aria-pressed="false">Noite</button><button type="button" data-tema-opcao="auto" aria-pressed="false">Automático</button></div>
+            <a href="#senha">Trocar senha</a>
+            <button type="button" class="sair" id="sair">Sair</button>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="conteudo"></main>
+  <footer>
+    <span>ObraIA · por Lucas Mendes · 2026</span>
+    <a href="../privacidade.html">Privacidade</a>
+  </footer>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const corAcento = () => ({ azul: '143,178,232', escuro: '30,58,138' }[raiz.dataset.cor] || '242,132,58');
+  // Cérebro de neurônios: pontos na forma de dois hemisférios, girando devagar,
+  // com sinais laranja passando de um neurônio para outro.
+  (() => {
+    const tela = document.getElementById('cerebro');
+    const ctx = tela.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let L, A, dpr;
+    const ajustar = () => { dpr = Math.min(devicePixelRatio || 1, 2); L = innerWidth; A = innerHeight; tela.width = L * dpr; tela.height = A * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    ajustar(); addEventListener('resize', ajustar);
+
+    // Monta os pontos
+    const pts = [];
+    const N = innerWidth < 700 ? 600 : 1100;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < N; i++) {
+      const lado = i % 2 ? 1 : -1;
+      const u = rnd() * Math.PI * 2, v = Math.acos(2 * rnd() - 1);
+      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
+      const dobra = 1 + 0.07 * Math.sin(7 * u + 3 * v) * Math.sin(5 * v);
+      x *= 0.52 * dobra; y *= 0.6 * dobra; z *= 0.86 * dobra;
+      x = lado * (0.05 + Math.abs(x));
+      if (y < -0.25) y *= 0.85;
+      pts.push({ x, y: y * -1 + 0.02, z, laranja: rnd() < 0.03 });
+    }
+    // Ligações entre vizinhos próximos
+    const viz = pts.map(() => []); const lig = [];
+    for (let i = 0; i < N; i++) {
+      const d = [];
+      for (let j = 0; j < N; j++) if (i !== j) { const a = pts[i], b = pts[j]; const q = (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2; if (q < 0.018) d.push([q, j]); }
+      d.sort((p, q) => p[0] - q[0]).slice(0, 2).forEach(([, j]) => { if (i < j || !viz[j].includes(i)) { lig.push([i, j]); viz[i].push(j); viz[j].push(i); } });
+    }
+    // Sinais
+    const sinais = [];
+    const novoSinal = () => { const a = Math.floor(rnd() * N); if (viz[a].length) sinais.push({ a, b: viz[a][Math.floor(rnd() * viz[a].length)], t: 0, saltos: 6 + Math.floor(rnd() * 8) }); };
+
+    const proj = new Array(N);
+    let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / L - .5; my = e.clientY / A - .5; });
+    let corTexto = '242,240,235', quadro = 0;
+    const lerCor = () => { const c = getComputedStyle(raiz).getPropertyValue('--texto').trim(); const m = c.match(/\d+(\.\d+)?/g); if (m && m.length >= 3) corTexto = m.slice(0, 3).map(Number).map(Math.round).join(','); else if (c.startsWith('#')) { const h = c.slice(1); corTexto = [0, 2, 4].map(k => parseInt(h.substr(k, 2), 16)).join(','); } };
+
+    const desenhar = (tempo) => {
+      if (quadro++ % 6 === 0) lerCor();
+      ctx.clearRect(0, 0, L, A);
+      const estreito = L < 860;
+      const cx = estreito ? L * .5 : L * .33, cy = A * .48;
+      const R = Math.min(L * (estreito ? .62 : .36), A * .62);
+      const rolado = Math.min(scrollY / (A * .9), 1);
+      const alfaGeral = 0.8 - rolado * 0.5;
+      const giro = tempo * 0.00011 + mx * 0.6, incl = -0.28 + my * 0.25;
+      const cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(incl), si = Math.sin(incl);
+      for (let i = 0; i < N; i++) {
+        const p = pts[i];
+        let x = p.x * cg - p.z * sg, z = p.x * sg + p.z * cg;
+        let y = p.y * ci - z * si; z = p.y * si + z * ci;
+        const f = 2.6 / (2.6 + z);
+        proj[i] = { x: cx + x * R * f, y: cy + y * R * f, z, f };
+      }
+      ctx.lineWidth = .6;
+      for (const [i, j] of lig) {
+        const a = proj[i], b = proj[j];
+        const prof = (1 - (a.z + b.z) / 2) / 2;
+        ctx.strokeStyle = `rgba(${corTexto},${(0.03 + prof * 0.09) * alfaGeral})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        const a = proj[i]; const prof = (1 - a.z) / 2;
+        ctx.fillStyle = pts[i].laranja ? `rgba(${corAcento()},${(0.35 + prof * 0.6) * alfaGeral})` : `rgba(${corTexto},${(0.08 + prof * 0.42) * alfaGeral})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, 0.45 + prof * 0.95 * a.f, 0, 7); ctx.fill();
+      }
+      if (!parado) {
+        if (sinais.length < 16 && rnd() < 0.18) novoSinal();
+        for (let k = sinais.length - 1; k >= 0; k--) {
+          const s = sinais[k]; s.t += 0.045;
+          if (s.t >= 1) { s.saltos--; const prox = viz[s.b].filter(n => n !== s.a); if (!s.saltos || !prox.length) { sinais.splice(k, 1); continue; } s.a = s.b; s.b = prox[Math.floor(rnd() * prox.length)]; s.t = 0; }
+          const a = proj[s.a], b = proj[s.b];
+          const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
+          ctx.strokeStyle = `rgba(${corAcento()},${0.35 * alfaGeral})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = `rgba(${corAcento()},${0.18 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(${corAcento()},${0.95 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+        }
+        requestAnimationFrame(desenhar);
+      }
+    };
+    requestAnimationFrame(desenhar);
+    if (parado) addEventListener('scroll', () => requestAnimationFrame(desenhar), { passive:true });
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // A chave abaixo é pública: foi feita para ficar na página. Quem protege os dados são as regras do banco.
+  const URL_BANCO = 'https://yrwcwfagemsqnbhcoekx.supabase.co';
+  const CHAVE_PUBLICA = 'sb_publishable_8kjK-WrrwHe6Zy-KRmppTg_oVHVtNOk';
+  const CURSOS = [{"chave": "claude", "titulo": "Claude do zero ao avançado", "cor": "#D97757", "logo": "<svg class=\"logo-f\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g transform=\"translate(50 50)\" fill=\"currentColor\"><rect x=\"-5\" y=\"-44\" width=\"10\" height=\"46\" rx=\"5\" transform=\"rotate(0)\"/><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"40\" rx=\"5\" transform=\"rotate(31)\"/><rect x=\"-5\" y=\"-43\" width=\"10\" height=\"45\" rx=\"5\" transform=\"rotate(58)\"/><rect x=\"-5\" y=\"-36\" width=\"10\" height=\"38\" rx=\"5\" transform=\"rotate(92)\"/><rect x=\"-5\" y=\"-44\" width=\"10\" height=\"46\" rx=\"5\" transform=\"rotate(118)\"/><rect x=\"-5\" y=\"-39\" width=\"10\" height=\"41\" rx=\"5\" transform=\"rotate(151)\"/><rect x=\"-5\" y=\"-42\" width=\"10\" height=\"44\" rx=\"5\" transform=\"rotate(179)\"/><rect x=\"-5\" y=\"-37\" width=\"10\" height=\"39\" rx=\"5\" transform=\"rotate(209)\"/><rect x=\"-5\" y=\"-44\" width=\"10\" height=\"46\" rx=\"5\" transform=\"rotate(238)\"/><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"40\" rx=\"5\" transform=\"rotate(268)\"/><rect x=\"-5\" y=\"-42\" width=\"10\" height=\"44\" rx=\"5\" transform=\"rotate(302)\"/><rect x=\"-5\" y=\"-36\" width=\"10\" height=\"38\" rx=\"5\" transform=\"rotate(331)\"/><\/g><\/svg>", "tem": true, "pagina": "https://obraia.ia.br/curso-claude.html", "trilhas": [{"nome": "Claude no dia a dia", "desc": "Do primeiro pedido ao uso profissional, com arquivos prontos saindo da conversa.", "aulas": ["Como montar um pedido que acerta de primeira", "Ler PDFs e planilhas, e criar documentos e apresentações", "Projetos, memória e Artifacts", "Pesquisa e conexão com Drive, Gmail e Agenda"]}, {"nome": "Cowork", "desc": "O Claude trabalhando nas pastas do seu computador, inclusive quando você não está olhando.", "aulas": ["Instalar e configurar o Claude Desktop", "Organizar e analisar pastas e arquivos", "Skills e tarefas agendadas", "Relatórios automáticos a partir das suas planilhas"]}, {"nome": "Claude Code", "desc": "Páginas, painéis e pequenos sistemas feitos sem saber programar.", "aulas": ["Instalação e primeiros comandos, passo a passo", "Páginas e painéis do zero", "Skills e agentes com funções diferentes", "Times de agentes trabalhando juntos"]}, {"nome": "Claude nas suas ferramentas", "desc": "O Claude dentro dos programas onde o seu trabalho já acontece.", "aulas": ["Excel: fórmulas, análises e gráficos conversando", "PowerPoint: apresentação pronta a partir de um briefing", "Claude no Chrome: pesquisar, comparar e resumir páginas"]}]}, {"chave": "chatgpt", "titulo": "ChatGPT do zero ao avançado", "cor": "#10A37F", "logo": "<svg class=\"logo-f\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"round\"><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(0)\"/><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(60)\"/><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(120)\"/><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(180)\"/><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(240)\"/><rect x=\"-3\" y=\"-41\" width=\"22\" height=\"50\" rx=\"11\" transform=\"rotate(300)\"/><\/g><\/svg>", "tem": true, "pagina": "https://obraia.ia.br/curso-chatgpt.html", "trilhas": [{"nome": "ChatGPT no dia a dia", "desc": "Pedidos que acertam de primeira e respostas prontas para usar.", "aulas": ["Como montar um pedido que acerta de primeira", "Memória e instruções personalizadas", "Projetos para organizar por cliente ou assunto", "Voz e celular na rotina"]}, {"nome": "Arquivos, imagens e voz", "desc": "Mande o arquivo, a foto ou o áudio e receba o resultado organizado.", "aulas": ["Resumir e comparar PDFs e contratos", "Analisar planilhas e montar gráficos", "Ler fotos e gerar imagens", "Transformar áudio de reunião em ata"]}, {"nome": "GPTs personalizados", "desc": "Assistentes feitos para as suas tarefas, com as suas regras e os seus arquivos.", "aulas": ["Criar o seu primeiro GPT, sem programar", "Instruções e arquivos de consulta", "Compartilhar com a equipe", "GPTs que se conectam a outras ferramentas"]}, {"nome": "Pesquisa, agente e dados", "desc": "O ChatGPT pesquisando, analisando e executando tarefas por você.", "aulas": ["Pesquisa aprofundada com fontes", "Modo agente: tarefas de várias etapas", "Análise de dados em linguagem natural"]}]}, {"chave": "n8n", "titulo": "Automações com n8n do zero ao avançado", "cor": "#EA4B71", "logo": "<svg class=\"logo-f\" viewBox=\"0 0 66 40\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"24\" r=\"5.2\"/><circle cx=\"27\" cy=\"24\" r=\"5.2\"/><circle cx=\"47\" cy=\"24\" r=\"5.2\"/><circle cx=\"58\" cy=\"9\" r=\"5.2\"/><path d=\"M13.2 24h8.6M32.2 24h9.6M32 24c6 0 7-15 20.8-15\"/><\/svg>", "tem": false, "pagina": "https://obraia.ia.br/curso-n8n.html", "trilhas": [{"nome": "Primeiros fluxos", "desc": "Entenda como o n8n pensa e monte a sua primeira automação em minutos.", "aulas": ["Gatilho, ação e decisão: a lógica de toda automação", "Sua primeira automação, passo a passo", "Conectar Gmail, Google Sheets e WhatsApp", "Caminhos diferentes conforme o dado"]}, {"nome": "Agentes de IA", "desc": "Agentes que conversam, entendem áudio e imagem e executam a tarefa inteira.", "aulas": ["Seu primeiro agente de IA no n8n", "Agente de WhatsApp que entende áudio e imagem", "Agendamento automático no Google Agenda", "Agente que consulta os seus documentos"]}, {"nome": "Casos reais", "desc": "Automações tiradas da rotina de trabalho, prontas para adaptar ao seu caso.", "aulas": ["Relatório semanal que se monta sozinho", "Triagem de pedidos com IA e aprovação humana", "Despesas e notas registradas pelo Telegram", "Agente de voz para ligações"]}, {"nome": "Instalação e entrega", "desc": "Deixe o n8n rodando do jeito certo e transforme automação em serviço.", "aulas": ["Nuvem, servidor próprio ou grátis no seu computador", "Credenciais e segurança das contas conectadas", "Montar e precificar automações para clientes"]}]}];
+  const ONDAS = "<svg class=\"ondas\" width=\"26\" height=\"18\" viewBox=\"0 0 100 70.1\" aria-hidden=\"true\"><path d=\"M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z\"/><\/svg>";
+  const FOTO = '../img/lucas-rosto.jpg';
+  const $ = id => document.getElementById(id);
+
+  // O link do e-mail volta com os dados depois do "#". Anotar antes que a biblioteca limpe o endereço.
+  const linkFalhou = /error_description=/.test(location.hash);
+  const banco = window.supabase ? window.supabase.createClient(URL_BANCO, CHAVE_PUBLICA, { auth: { flowType: 'implicit' } }) : null;
+
+  let estado = 'carregando';   // carregando, fora, pronto, erro
+  let aluno = null;
+  let matriculas = {};         // curso -> data em que libera
+  let videos = {};             // 'claude/0' -> endereço no Panda
+  let feitas = {};             // 'claude/0' -> true
+
+  const meus = () => CURSOS.filter(c => matriculas[c.chave]);
+  const liberado = c => matriculas[c.chave] <= new Date();
+  const data = d => d.toLocaleDateString('pt-BR', { timeZone: 'America/Recife' });
+  const aulasDe = c => c.trilhas.flatMap((t, ti) => t.aulas.map(nome => ({ nome, ti })));
+  const feita = (c, i) => !!feitas[c.chave + '/' + i];
+  const nFeitas = c => aulasDe(c).filter((_, i) => feita(c, i)).length;
+  const pct = (parte, todo) => todo ? Math.round(100 * parte / todo) : 0;
+  const linhaPct = (p, rotulo) => `<div class="trilho" role="progressbar" aria-label="${rotulo}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div>`;
+  const barra = c => linhaPct(pct(nFeitas(c), aulasDe(c).length), 'Progresso em ' + c.titulo);
+  const andamento = c => `${nFeitas(c)} de ${aulasDe(c).length} aulas concluídas`;
+  const proxima = c => Math.max(0, aulasDe(c).findIndex((_, i) => !feita(c, i)));
+  const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const capa = c => `<div class="capa" style="--cor:${c.cor}">${c.logo}${ONDAS}</div>`;
+  const zap = texto => 'https://wa.me/5581997977068?text=' + encodeURIComponent(texto);
+  const panda = u => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)pandavideo\.com(\.br)?$/.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
+  const seguro = s => String(s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+
+  const ultimo = () => { try { return JSON.parse(localStorage.getItem('obraia_ultima_aula')); } catch (e) { return null; } };
+  const guardarUltimo = v => { try { localStorage.setItem('obraia_ultima_aula', JSON.stringify(v)); } catch (e) {} };
+  const cursoAtual = () => { const u = ultimo(); return meus().find(c => u && c.chave === u.curso) || meus()[0]; };
+
+  const ofertas = () => CURSOS.filter(c => !matriculas[c.chave]).map(c => `
+    <section class="secao">
+      <article class="oferta">
+        ${capa(c)}
+        <div><h3>${c.titulo}</h3><p>${c.trilhas[1].desc}</p></div>
+        <a class="botao" href="${c.pagina}">Conhecer o curso</a>
+      </article>
+    </section>`).join('');
+
+  const ajuda = () => `
+    <section class="secao">
+      <div class="duvida">
+        <img src="${FOTO}" alt="">
+        <div class="meio"><b>Ficou com dúvida?</b><span class="miudo">Fale comigo pelo WhatsApp.</span></div>
+        <a class="botao linha" href="${zap('Oi, Lucas. Sou aluno e tenho uma dúvida.')}" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      </div>
+    </section>`;
+
+  function inicio() {
+    const lista = meus();
+    if (!lista.length) return `
+      <div class="ola"><h1>Não achei compra neste e-mail</h1><p>Você entrou como ${seguro(aluno.email)}. Se comprou com outro e-mail, saia e entre com ele. Se comprou com este, me chame no WhatsApp.</p></div>
+      ${ofertas()}${ajuda()}`;
+    const total = lista.reduce((s, c) => s + aulasDe(c).length, 0);
+    const ok = lista.reduce((s, c) => s + nFeitas(c), 0);
+    const c = cursoAtual(), n = proxima(c), a = aulasDe(c)[n];
+    const p = pct(ok, total), volta = 2 * Math.PI * 54;
+    const espera = lista.filter(x => !liberado(x)).map(x => matriculas[x.chave]).sort((x, y) => x - y)[0];
+    return `
+      <div class="ola">
+        <h1>Olá</h1>
+        <p>${ok ? `Você concluiu ${ok} das ${total} aulas. Faltam ${total - ok}.` : `Você tem ${total} aulas. Comece pela primeira.`}</p>
+        ${espera ? `<p class="miudo liberacao">*Aulas liberadas em ${data(espera)}</p>` : ''}
+      </div>
+      <div class="duo">
+        <section class="quadro geral" aria-label="Progresso geral">
+          <div class="anel">
+            <svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="54" fill="none" style="stroke:color-mix(in srgb, var(--tinta) 10%, transparent)" stroke-width="12"/><circle cx="64" cy="64" r="54" fill="none" style="stroke:var(--laranja)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${volta * p / 100} ${volta}" ${p ? '' : 'visibility="hidden"'}/></svg>
+            <b class="pct">${p}%</b>
+          </div>
+          <div><strong>Seu progresso</strong><span class="miudo">${ok} de ${total} aulas</span></div>
+        </section>
+        <section class="quadro seguinte" aria-label="Próxima aula">
+          <span class="etiqueta">Próxima aula</span>
+          <h2>${a.nome}</h2>
+          <span class="miudo">${c.titulo} · Aula ${n + 1} de ${aulasDe(c).length}</span>
+          <a class="botao" href="#aula/${c.chave}/${n}">${liberado(c) ? 'Assistir' : 'Ver a aula'}</a>
+        </section>
+      </div>
+      <section class="secao">
+        <h2>Progresso por curso</h2>
+        ${lista.map(x => { let k = 0; return `
+          <article class="quadro linha-curso">
+            <div>
+              <div class="topo"><span class="icone" style="--cor:${x.cor}">${x.logo}</span><h3>${x.titulo}</h3></div>
+              <span class="grande pct">${pct(nFeitas(x), aulasDe(x).length)}%</span>
+              ${barra(x)}
+              <p class="miudo" style="margin:8px 0 16px">${andamento(x)}</p>
+              <a class="botao linha" href="#curso/${x.chave}">Abrir curso</a>
+            </div>
+            <div class="por-trilha">${x.trilhas.map(t => { const ini = k; k += t.aulas.length;
+              const v = t.aulas.filter((_, j) => feita(x, ini + j)).length;
+              return `<div class="item"><span>${t.nome}</span><small class="pct">${v} de ${t.aulas.length}</small>${linhaPct(pct(v, t.aulas.length), t.nome)}</div>`; }).join('')}
+            </div>
+          </article>`; }).join('')}
+      </section>
+      ${ofertas()}${ajuda()}`;
+  }
+
+  function paginaCurso(c) {
+    const lista = aulasDe(c), n = proxima(c), atual = lista[n].ti;
+    let k = 0;
+    return `
+      <div class="caminho"><a href="#cursos">Meus cursos</a> / ${c.titulo}</div>
+      <div class="heroi">
+        ${capa(c)}
+        <div>
+          <span class="etiqueta">${lista.length} aulas em ${c.trilhas.length} trilhas</span>
+          <h1>${c.titulo}</h1>
+          <p>As trilhas seguem do básico ao avançado. Você pode ir na ordem ou abrir direto a aula que resolve o seu problema.</p>
+          ${barra(c)}
+          <span class="miudo">${andamento(c)}</span><br>
+          <a class="botao" href="#aula/${c.chave}/${n}">${nFeitas(c) ? 'Continuar o curso' : 'Começar o curso'}</a>
+        </div>
+      </div>
+      <section class="secao">
+        <h2>Conteúdo do curso</h2>
+        ${c.trilhas.map((t, ti) => {
+          const ini = k, ok = t.aulas.filter((_, j) => feita(c, ini + j)).length;
+          return `
+          <details class="modulo" ${ti === atual ? 'open' : ''}>
+            <summary>
+              <div><span class="etiqueta">Trilha ${ti + 1}</span><h3>${t.nome}</h3></div>
+              <span class="miudo">${ok} de ${t.aulas.length}</span>
+              <p>${t.desc}</p>
+            </summary>
+            <ol>${t.aulas.map(nome => { const i = k++;
+              return `<li class="${feita(c, i) ? 'feita' : ''}"><a href="#aula/${c.chave}/${i}"><span class="marcador">${feita(c, i) ? '✓' : i + 1}</span><span>${nome}</span><span class="ver">Abrir</span></a></li>`; }).join('')}</ol>
+          </details>`; }).join('')}
+      </section>`;
+  }
+
+  function paginaAula(c, n) {
+    const lista = aulasDe(c), a = lista[n], t = c.trilhas[a.ti], ok = feita(c, n);
+    const video = liberado(c) ? panda(videos[c.chave + '/' + n]) : '';
+    let k = 0;
+    const indice = c.trilhas.map((tr, ti) => `
+      <details ${ti === a.ti ? 'open' : ''}>
+        <summary>Trilha ${ti + 1}: ${tr.nome}</summary>
+        <ol>${tr.aulas.map(nome => { const i = k++;
+          return `<li class="${feita(c, i) ? 'feita' : ''}"><a href="#aula/${c.chave}/${i}" ${i === n ? 'aria-current="page"' : ''}><span class="marcador">${feita(c, i) ? '✓' : i + 1}</span><span>${nome}</span></a></li>`; }).join('')}</ol>
+      </details>`).join('');
+    const aviso = !liberado(c) ? `Esta aula libera em ${data(matriculas[c.chave])}.` : 'O vídeo desta aula ainda não foi colocado.';
+    const player = video
+      ? `<iframe src="${video}" title="${a.nome}" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : `<div class="centro" style="inset:0"><span class="bola">${PLAY}</span><span class="miudo">${aviso}</span></div>`;
+    return `
+      <div class="caminho"><a href="#cursos">Meus cursos</a> / <a href="#curso/${c.chave}">${c.titulo}</a></div>
+      <div class="aula">
+        <div>
+          <div class="player">${player}</div>
+          <div class="titulo-aula">
+            <span class="etiqueta">Trilha ${a.ti + 1} · Aula ${n + 1} de ${lista.length}</span>
+            <h1>${a.nome}</h1>
+          </div>
+          <div class="acoes">
+            <button type="button" class="botao${ok ? ' linha' : ''}" id="concluir" aria-pressed="${ok}">${ok ? '✓ Concluída' : 'Marcar como concluída'}</button>
+            <div class="fim">
+              ${n > 0 ? `<a class="botao linha" href="#aula/${c.chave}/${n - 1}">Anterior</a>` : ''}
+              ${n < lista.length - 1 ? `<a class="botao linha" href="#aula/${c.chave}/${n + 1}">Próxima aula</a>` : ''}
+            </div>
+          </div>
+          <div class="erro" id="erro-aula" role="alert"></div>
+          <div class="abas" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-aba="sobre">Sobre</button>
+            <button type="button" role="tab" aria-selected="false" data-aba="duvidas">Dúvidas</button>
+          </div>
+          <div class="painel" data-painel="sobre">
+            <p>Esta aula faz parte da trilha ${t.nome}. ${t.desc}</p>
+          </div>
+          <div class="painel" data-painel="duvidas" hidden>
+            <p>Travou em algum passo? Me mande uma mensagem. O texto já vai com o nome do curso e o número da aula.</p>
+            <a class="botao linha" href="${zap(`Oi, Lucas. Tenho uma dúvida no curso ${c.titulo}, aula ${n + 1}: ${a.nome}.`)}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+          </div>
+        </div>
+        <aside class="indice" aria-label="Aulas do curso">
+          <div class="resumo"><b>${c.titulo}</b>${barra(c)}<small class="miudo">${andamento(c)}</small></div>
+          ${indice}
+        </aside>
+      </div>`;
+  }
+
+  async function concluir(c, n) {
+    const k = c.chave + '/' + n, estava = !!feitas[k];
+    estava ? delete feitas[k] : feitas[k] = true;
+    desenhar();
+    const { error } = estava
+      ? await banco.from('progresso').delete().match({ curso: c.chave, numero: n })
+      : await banco.from('progresso').insert({ curso: c.chave, numero: n });
+    // 23505: a aula já estava marcada por outro aparelho.
+    if (error && error.code !== '23505') {
+      estava ? feitas[k] = true : delete feitas[k];
+      desenhar();
+      if ($('erro-aula')) $('erro-aula').textContent = 'Não consegui salvar. Confira a internet e tente de novo.';
+    }
+  }
+
+  function paginaSenha(primeira) {
+    return `
+      <div class="senha">
+        <h1>${primeira ? 'Crie a sua senha' : 'Trocar senha'}</h1>
+        <p>${primeira ? 'A senha que chegou por e-mail era provisória. Escolha uma com pelo menos 8 caracteres.' : 'Escolha uma senha nova com pelo menos 8 caracteres.'}</p>
+        <form id="form-senha" novalidate>
+          <label for="senha-nova">Senha nova</label>
+          <input id="senha-nova" type="password" autocomplete="new-password">
+          <label for="senha-repete">Repita a senha</label>
+          <input id="senha-repete" type="password" autocomplete="new-password">
+          <div class="erro" id="erro-senha" role="alert"></div>
+          <button class="botao" type="submit">Salvar senha</button>
+        </form>
+      </div>`;
+  }
+
+  async function salvarSenha(e) {
+    e.preventDefault();
+    const nova = $('senha-nova').value, erro = $('erro-senha');
+    if (nova.length < 8) { erro.textContent = 'Use pelo menos 8 caracteres.'; return; }
+    if (nova !== $('senha-repete').value) { erro.textContent = 'As duas senhas estão diferentes.'; return; }
+    const botao = e.target.querySelector('button');
+    botao.disabled = true; erro.textContent = '';
+    const { data: r, error } = await banco.auth.updateUser({ password: nova, data: { trocar_senha: false } });
+    botao.disabled = false;
+    if (error) { erro.textContent = error.code === 'same_password' ? 'Escolha uma senha diferente da atual.' : 'Não consegui salvar. Tente de novo.'; return; }
+    aluno = r.user;
+    history.replaceState(null, '', location.pathname + '#cursos');
+    desenhar();
+  }
+
+  let rotaAnterior = '';
+  function desenhar() {
+    const [rota, chave, num] = location.hash.slice(1).split('/');
+    const fora = estado === 'fora';
+    $('tela-entrar').hidden = !fora; $('tela-dentro').hidden = fora;
+    if (fora) return;
+    if (estado === 'carregando') { $('conteudo').innerHTML = '<p class="miudo">Carregando as suas aulas…</p>'; return; }
+    if (estado === 'erro') {
+      $('conteudo').innerHTML = '<div class="ola"><h1>Não consegui carregar</h1><p>Confira a internet e tente de novo. Se continuar, me chame no WhatsApp.</p></div><p style="margin-top:20px"><button type="button" class="botao" id="tentar">Tentar de novo</button></p>';
+      $('tentar').onclick = carregar;
+      return;
+    }
+    const primeira = !!(aluno.user_metadata && aluno.user_metadata.trocar_senha);
+    if (primeira || rota === 'senha') {
+      $('conteudo').innerHTML = paginaSenha(primeira);
+      $('form-senha').onsubmit = salvarSenha;
+      $('nav-cursos').removeAttribute('aria-current');
+      return;
+    }
+    const c = meus().find(x => x.chave === chave);
+    const n = Number(num);
+    const naAula = rota === 'aula' && c && Number.isInteger(n) && aulasDe(c)[n];
+    if (naAula) guardarUltimo({ curso: c.chave, aula: n });
+    $('conteudo').innerHTML = naAula ? paginaAula(c, n) : rota === 'curso' && c ? paginaCurso(c) : inicio();
+    $('nav-cursos').toggleAttribute('aria-current', !c);
+    if ($('concluir')) $('concluir').onclick = () => concluir(c, n);
+    document.querySelectorAll('[data-aba]').forEach(aba => aba.onclick = () => {
+      document.querySelectorAll('[data-aba]').forEach(x => x.setAttribute('aria-selected', x === aba));
+      document.querySelectorAll('[data-painel]').forEach(p => p.hidden = p.dataset.painel !== aba.dataset.aba);
+    });
+    if (location.hash !== rotaAnterior) scrollTo(0, 0);
+    rotaAnterior = location.hash;
+  }
+
+  async function carregar() {
+    estado = 'carregando'; desenhar();
+    try {
+      const [m, p, v] = await Promise.all([
+        banco.from('matriculas').select('curso,status,libera_em'),
+        banco.from('progresso').select('curso,numero'),
+        banco.from('aulas').select('curso,numero,video_url'),
+      ]);
+      if (m.error || p.error || v.error) throw m.error || p.error || v.error;
+      matriculas = {}; feitas = {}; videos = {};
+      m.data.filter(x => x.status === 'ativa').forEach(x => matriculas[x.curso] = new Date(x.libera_em));
+      p.data.forEach(x => feitas[x.curso + '/' + x.numero] = true);
+      v.data.forEach(x => videos[x.curso + '/' + x.numero] = x.video_url);
+      estado = 'pronto';
+    } catch (e) { estado = 'erro'; }
+    desenhar();
+  }
+
+  function mostrarEntrada(erro) {
+    estado = 'fora'; aluno = null; matriculas = {}; feitas = {}; videos = {};
+    $('conteudo').innerHTML = '';
+    $('form-entrar').hidden = false; $('enviado').hidden = true; $('titulo-entrar').textContent = 'Entrar';
+    $('erro-email').textContent = erro || '';
+    desenhar();
+  }
+
+  function sessaoMudou(sessao) {
+    if (!sessao) { if (estado !== 'fora') mostrarEntrada(linkFalhou ? 'O link venceu ou já foi usado. Peça outro.' : ''); return; }
+    if (aluno && aluno.id === sessao.user.id) return;
+    aluno = sessao.user;
+    $('quem').textContent = aluno.email;
+    $('inicial').textContent = aluno.email[0].toUpperCase();
+    if (!/^#(cursos|curso\/|aula\/|senha)/.test(location.hash)) history.replaceState(null, '', location.pathname + '#cursos');
+    carregar();
+  }
+
+  $('selos').innerHTML = CURSOS.map(c => `<span style="--cor:${c.cor};width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--cor);background:color-mix(in srgb, ${c.cor} 15%, var(--cartao));border:1px solid color-mix(in srgb, ${c.cor} 38%, transparent)">${c.logo.replace('class="logo-f"', 'class="logo-f" width="24" height="24"')}</span>`).join('');
+
+  const emailDigitado = () => {
+    const email = $('email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('erro-email').textContent = 'Confira o e-mail.'; return ''; }
+    if (!banco) { $('erro-email').textContent = 'A página não carregou por completo. Atualize e tente de novo.'; return ''; }
+    $('erro-email').textContent = '';
+    return email;
+  };
+
+  $('form-entrar').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = emailDigitado();
+    if (!email) return;
+    const password = $('senha').value;
+    if (!password) { $('erro-email').textContent = 'Digite a senha.'; return; }
+    const botao = e.target.querySelector('button[type="submit"]');
+    botao.disabled = true; botao.textContent = 'Entrando…';
+    const { error } = await banco.auth.signInWithPassword({ email, password });
+    botao.disabled = false; botao.textContent = 'Entrar';
+    if (error) $('erro-email').textContent = error.status === 429 ? 'Muitas tentativas. Espere alguns minutos.'
+      : error.code === 'invalid_credentials' ? 'E-mail ou senha não conferem.'
+      : 'Não consegui entrar agora. Tente de novo em alguns minutos.';
+    else $('senha').value = '';
+  });
+
+  $('pedir-link').onclick = async () => {
+    const email = emailDigitado();
+    if (!email) return;
+    const botao = $('pedir-link');
+    botao.disabled = true;
+    const { error } = await banco.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    botao.disabled = false;
+    // E-mail sem cadastro recebe a mesma resposta, para ninguém descobrir quem é aluno.
+    if (error && !['otp_disabled', 'signup_disabled'].includes(error.code)) {
+      $('erro-email').textContent = error.status === 429 ? 'Você pediu um link há pouco. Espere alguns minutos e tente de novo.'
+        : 'Não consegui mandar o link agora. Me chame no WhatsApp.';
+      return;
+    }
+    $('para').textContent = email;
+    $('form-entrar').hidden = true; $('enviado').hidden = false;
+    $('titulo-entrar').textContent = 'Confira o seu e-mail';
+  };
+  $('outro').onclick = () => mostrarEntrada('');
+  $('sair').onclick = async () => {
+    document.querySelector('details.conta').open = false;
+    try { localStorage.removeItem('obraia_ultima_aula'); } catch (e) {}
+    await banco.auth.signOut();
+    history.replaceState(null, '', location.pathname);
+    mostrarEntrada('');
+  };
+  addEventListener('hashchange', () => { if (estado !== 'carregando') desenhar(); });
+
+  if (!banco) { mostrarEntrada('A página não carregou por completo. Atualize e tente de novo.'); return; }
+  $('tela-entrar').hidden = true; $('tela-dentro').hidden = false;
+  desenhar();
+  // O aviso de sessão chega depois que a biblioteca lê o link do e-mail.
+  banco.auth.onAuthStateChange((evento, sessao) => setTimeout(() => sessaoMudou(sessao), 0));
+})();
+</script>
+</body>
+</html>
