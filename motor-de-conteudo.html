@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor de Conteúdo: vídeos no Claude | ObraIA</title>
+<meta name="description" content="Manual em português para criar vídeos explicativos narrados no Claude, em 99 estilos. PDF por R$ 37,00.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -27 124 124'%3E%3Crect x='-12' y='-27' width='124' height='124' rx='26' fill='%230E0E0D'/%3E%3Cpath d='M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z' fill='%23F2F0EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo:#0E0E0D; --cartao:#161615; --texto:#F2F0EB; --suave:#A9A59D; --linha:rgba(255,255,255,.09); --laranja:#F2843A; --azul:#8FB2E8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font-family:'Instrument Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  img, video { max-width:100%; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  #cerebro { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.7; }
+
+  .barra { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--fundo) 82%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid transparent; transition:border-color .3s; }
+  .barra.rolou { border-bottom-color:var(--linha); }
+  header { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; gap:16px; }
+  .marca { display:inline-flex; align-items:center; gap:8px; font-size:19px; letter-spacing:-.01em; }
+  .marca .o { font-weight:700; }
+  .marca .ia { font-weight:600; font-size:.74em; letter-spacing:.12em; margin-left:.22em; color:var(--suave); vertical-align:.1em; }
+  .marca .por { color:var(--suave); font-size:13px; font-weight:400; margin-left:6px; padding-left:12px; border-left:1px solid var(--linha); white-space:nowrap; }
+  .marca .ondas { fill:var(--texto); display:block; }
+  .mini { font-size:13.5px; font-weight:600; background:var(--laranja); color:#141412; border-radius:999px; padding:9px 16px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .barra.rolou .mini { opacity:1; pointer-events:auto; }
+
+  .botao { display:inline-block; background:var(--laranja); color:#141412; font-weight:700; font-size:16px; border-radius:999px; padding:16px 34px; text-align:center; transition:transform .2s, filter .2s; }
+  .botao:hover { transform:translateY(-2px); filter:brightness(1.08); }
+  .sobretitulo { font-size:11px; letter-spacing:.18em; color:var(--suave); text-transform:uppercase; }
+  h1 { font-size:clamp(34px,4.8vw,58px); line-height:1.05; margin:16px 0 0; font-weight:700; letter-spacing:-.025em; }
+  h1 span { display:block; color:var(--laranja); }
+  h2 { font-size:clamp(26px,3.4vw,38px); line-height:1.12; margin:0; font-weight:700; letter-spacing:-.015em; text-align:center; }
+  h2 em { font-style:normal; color:var(--laranja); }
+  h3 { font-size:17px; margin:0 0 6px; font-weight:600; }
+  p, li { line-height:1.6; }
+  .texto { color:var(--suave); font-size:16px; text-align:justify; hyphens:auto; }
+  .intro { color:var(--suave); font-size:16px; line-height:1.6; margin:12px auto 34px; max-width:620px; text-align:justify; text-align-last:center; hyphens:auto; }
+  section { padding:64px 0; }
+
+  .abertura { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding-top:40px; }
+  .abertura .texto { max-width:520px; margin:18px 0 26px; font-size:17px; }
+  .preco { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+  .preco b { font-size:44px; letter-spacing:-.03em; }
+  .preco small { color:var(--suave); font-size:14px; }
+  .miudo { font-size:13px; color:var(--suave); margin:14px 0 0; }
+  .mural { display:grid; grid-template-columns:1fr 1fr; gap:12px; height:520px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .coluna { display:flex; flex-direction:column; animation:sobe 38s linear infinite; }
+  .coluna.desce { animation-direction:reverse; }
+  .coluna img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--linha); margin-bottom:12px; }
+  @keyframes sobe { to { transform:translateY(-50%); } }
+
+  .grade { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grade.quatro { grid-template-columns:repeat(4,1fr); }
+  figure { margin:0; background:var(--cartao); border:1px solid var(--linha); border-radius:18px; overflow:hidden; }
+  figure img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+  figcaption { padding:12px 16px 14px; font-weight:600; font-size:15px; }
+  figcaption span { display:block; font-weight:400; font-size:13.5px; color:var(--suave); line-height:1.5; margin-top:3px; }
+  .credito { font-size:12px; color:var(--suave); text-align:center; margin:18px auto 0; line-height:1.6; max-width:720px; }
+  .credito a, footer a.sub { text-decoration:underline; text-underline-offset:2px; }
+
+  .funciona { display:grid; grid-template-columns:300px 1fr; gap:48px; align-items:center; max-width:880px; margin:34px auto 0; }
+  .funciona video { width:100%; aspect-ratio:9/16; border-radius:26px; border:1px solid var(--linha); background:#000; display:block; }
+  .passos { list-style:none; padding:0; margin:0; }
+  .passos li { display:grid; grid-template-columns:38px 1fr; gap:16px; margin-bottom:22px; }
+  .passos i { width:38px; height:38px; border-radius:50%; background:var(--laranja); color:#141412; font-style:normal; font-weight:700; display:grid; place-items:center; }
+  .passos p { margin:0; color:var(--suave); font-size:15px; }
+  .pedido { font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.7; background:var(--cartao); border:1px solid var(--linha); border-left:2px solid var(--azul); border-radius:12px; padding:16px 18px; margin:6px 0 0; white-space:pre-wrap; }
+
+  .dentro { display:grid; grid-template-columns:320px 1fr; gap:48px; align-items:center; max-width:880px; margin:34px auto 0; }
+  .dentro img { width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.18); box-shadow:0 30px 60px rgba(0,0,0,.55); transform:rotate(-2deg); }
+  .lista { list-style:none; padding:0; margin:0; }
+  .lista li { border-bottom:1px solid var(--linha); padding:13px 0 13px 28px; position:relative; font-size:15.5px; }
+  .lista li::before { content:'✓'; position:absolute; left:0; color:var(--laranja); font-weight:700; }
+
+  .avisos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .avisos div { background:var(--cartao); border:1px solid var(--linha); border-radius:18px; padding:20px; }
+  .avisos p { margin:0; color:var(--suave); font-size:14.5px; }
+
+  .oferta { max-width:560px; margin:0 auto; text-align:center; background:var(--cartao); border:1px solid rgba(242,132,58,.45); border-radius:26px; padding:40px 32px; }
+  .oferta .preco { justify-content:center; margin:14px 0 22px; }
+  .oferta .botao { display:block; }
+  .garantia { max-width:560px; margin:18px auto 0; border:1px solid var(--linha); border-radius:18px; padding:20px 24px; }
+  .garantia p { margin:0; color:var(--suave); font-size:14.5px; text-align:justify; hyphens:auto; }
+
+  .duvidas { max-width:720px; margin:30px auto 0; }
+  details { border-bottom:1px solid var(--linha); }
+  summary { cursor:pointer; padding:18px 0; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  summary::after { content:'+'; color:var(--laranja); }
+  details[open] summary::after { content:'−'; }
+  details p { margin:0 0 18px; color:var(--suave); font-size:15px; text-align:justify; hyphens:auto; }
+
+  footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; border-top:1px solid var(--linha); padding:28px 0 40px; font-size:13px; color:var(--suave); }
+  footer .icone { display:inline-flex; align-items:center; gap:7px; margin-left:18px; }
+  .independente { width:100%; font-size:12px; margin:0; }
+
+  @media (max-width:900px) {
+    .abertura { grid-template-columns:1fr; gap:30px; padding-top:20px; }
+    .mural { height:340px; }
+    .grade, .grade.quatro { grid-template-columns:1fr 1fr; }
+    .funciona, .dentro { grid-template-columns:1fr; gap:30px; }
+    .funciona video { max-width:300px; margin:0 auto; }
+    .dentro img { max-width:260px; margin:0 auto; display:block; }
+    .avisos { grid-template-columns:1fr; }
+  }
+  @media (max-width:520px) {
+    .marca .por { display:none; }
+    .intro { text-align:center; hyphens:manual; }
+    section { padding:48px 0; }
+    .abertura .botao { display:block; }
+    .grade { gap:10px; }
+    figcaption { padding:10px 12px 12px; font-size:14px; }
+    figcaption span { font-size:12.5px; }
+    footer .icone { margin:0 18px 0 0; }
+  }
+  @media (prefers-reduced-motion:reduce) { .coluna { animation:none; } html { scroll-behavior:auto; } }
+
+  /* Estrutura: uma coluna de 960px, mesma margem esquerda em tudo */
+  .wrap { max-width:1008px; }
+  section { padding:56px 0; }
+  main section + section { border-top:1px solid var(--linha); }
+  p, .lista li, figcaption span { text-align:justify; hyphens:auto; text-wrap:pretty; }
+  h2 { text-align:left; position:relative; padding-bottom:14px; margin:0 0 20px; }
+  h2::after { content:''; position:absolute; left:0; bottom:0; width:44px; height:2px; background:var(--laranja); }
+  .intro { margin:0 0 28px; max-width:640px; text-align:justify; text-align-last:left; }
+  .abertura { grid-template-columns:1fr 1fr; padding-top:32px; }
+  .abertura .texto { max-width:none; }
+  .funciona, .dentro { max-width:none; margin:0; grid-template-columns:280px 1fr; gap:48px; }
+  .dentro img { transform:none; box-shadow:none; }
+  .credito { max-width:none; margin:14px 0 0; text-align:justify; }
+  .pedido { text-align:left; }
+  .fechamento { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; align-items:stretch; }
+  .oferta { max-width:none; margin:0; text-align:left; padding:32px; }
+  .oferta h2 { margin:10px 0 0; }
+  .oferta .preco { justify-content:flex-start; margin:18px 0 22px; }
+  .garantia { max-width:none; margin:0; padding:32px; border-radius:26px; display:flex; flex-direction:column; justify-content:center; }
+  .duvidas { max-width:none; margin:0; }
+  @media (max-width:900px) {
+    .abertura, .funciona, .dentro, .fechamento { grid-template-columns:1fr; gap:30px; }
+    .fechamento { gap:14px; }
+  }
+  @media (max-width:520px) {
+    section { padding:44px 0; }
+    .grade.quatro { grid-template-columns:1fr; }
+    .intro { text-align:justify; text-align-last:left; hyphens:auto; }
+    .oferta, .garantia { padding:26px 22px; }
+  }
+
+  /* Cartões mais largos, para o texto justificado não abrir buracos */
+  .avisos { grid-template-columns:1fr 1fr; }
+  .grade.quatro { grid-template-columns:1fr 1fr; }
+  .grade.quatro figure { display:grid; grid-template-columns:44% 1fr; align-items:center; }
+  .grade.quatro figure img { height:100%; aspect-ratio:4/3; }
+  .grade.quatro figcaption { padding:14px 18px; }
+  @media (max-width:760px) {
+    .avisos, .grade.quatro { grid-template-columns:1fr; }
+  }
+  @media (max-width:520px) {
+    .grade.quatro figure { display:block; }
+    .grade.quatro figure img { height:auto; }
+  }
+
+  .oferta { text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .oferta h2 { text-align:center; }
+  .oferta h2::after { left:50%; transform:translateX(-50%); }
+  .oferta .botao { align-self:stretch; text-align:center; justify-content:center; }
+  .oferta .miudo { text-align:justify; text-align-last:center; }
+  .valor { align-self:stretch; margin:20px 0 22px; padding:22px 16px 20px; border:2px solid var(--laranja); border-radius:20px;
+           background:radial-gradient(ellipse at 50% 0%, rgba(242,132,58,.24), rgba(242,132,58,.05) 70%); box-shadow:0 0 36px rgba(242,132,58,.22); }
+  .valor strong { display:flex; justify-content:center; align-items:flex-start; gap:4px; font-size:84px; line-height:1; letter-spacing:-.04em; color:var(--laranja); }
+  .valor strong span { font-size:28px; letter-spacing:0; margin-top:10px; }
+  .valor em { display:inline-block; margin-top:14px; padding:7px 18px; border-radius:999px; background:var(--laranja); color:#161615; font-style:normal; font-weight:700; font-size:15px; }
+
+  /* Vídeo quase quadrado (720x852) */
+  .funciona video { aspect-ratio:720/852; }
+  .funciona, .dentro { grid-template-columns:340px 1fr; }
+  /* Oferta e garantia: sempre uma abaixo da outra, garantia discreta */
+  .fechamento { grid-template-columns:1fr; gap:14px; max-width:520px; margin:0 auto; }
+  .garantia { border:0; background:none; border-radius:0; padding:0 8px; text-align:center; }
+  .garantia h3 { font-size:14px; margin:0 0 4px; color:var(--suave); }
+  .garantia p { font-size:13px; text-align:center; hyphens:manual; }
+  @media (max-width:900px) {
+    .funciona, .dentro { grid-template-columns:1fr; }
+    .funciona video { max-width:340px; }
+    .garantia { padding:0 8px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cerebro" aria-hidden="true"></canvas>
+<div class="barra" id="barra">
+  <header class="wrap">
+    <a class="marca" href="index.html" aria-label="ObraIA, por Lucas Mendes"><svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg><span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span><span class="por" aria-hidden="true">por Lucas Mendes</span></a>
+    <a class="mini" href="#oferta" data-inscricao>Quero o manual</a>
+  </header>
+</div>
+
+<main class="wrap">
+  <section class="abertura">
+    <div>
+      <div class="sobretitulo">Motor de Conteúdo · manual em português</div>
+      <h1>Vídeos explicativos <span>feitos pelo Claude</span></h1>
+      <p class="texto">O manual Motor de Conteúdo ensina a instalar no Claude a ferramenta gratuita Lemo-Opuscar e traz pedidos prontos em português para gerar vídeos narrados em 99 estilos.</p>
+      <a class="botao" href="#oferta" data-inscricao>Quero o manual</a>
+      <p class="miudo">PDF de 8 páginas. Para usar, você precisa de um plano pago do Claude e de um computador.</p>
+    </div>
+    <div class="mural" aria-hidden="true">
+      <div class="coluna"><img src="img/motor/oleo.jpg" alt=""><img src="img/motor/gravura.jpg" alt=""><img src="img/motor/neon.jpg" alt=""><img src="img/motor/caixa-de-luz.jpg" alt=""><img src="img/motor/oleo.jpg" alt=""><img src="img/motor/gravura.jpg" alt=""><img src="img/motor/neon.jpg" alt=""><img src="img/motor/caixa-de-luz.jpg" alt=""></div>
+      <div class="coluna desce"><img src="img/motor/vitral.jpg" alt=""><img src="img/motor/holograma.jpg" alt=""><img src="img/motor/planta.jpg" alt=""><img src="img/motor/pixel.jpg" alt=""><img src="img/motor/vitral.jpg" alt=""><img src="img/motor/holograma.jpg" alt=""><img src="img/motor/planta.jpg" alt=""><img src="img/motor/pixel.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Estilos de vídeo</h2>
+    <p class="intro">O estilo é escolhido no próprio pedido. As seis cenas abaixo vêm dos vídeos de demonstração da ferramenta.</p>
+    <div class="grade">
+      <figure><img src="img/motor/caixa-de-luz.jpg" alt="Trem iluminado sobre uma ponte, feito com recortes de papel" loading="lazy"><figcaption>Caixa de luz</figcaption></figure>
+      <figure><img src="img/motor/gravura.jpg" alt="Abelha desenhada como em um livro antigo" loading="lazy"><figcaption>Gravura antiga</figcaption></figure>
+      <figure><img src="img/motor/planta.jpg" alt="Guindaste em desenho técnico azul" loading="lazy"><figcaption>Planta técnica</figcaption></figure>
+      <figure><img src="img/motor/vitral.jpg" alt="Cavaleiro e dragão em um vitral" loading="lazy"><figcaption>Vitral</figcaption></figure>
+      <figure><img src="img/motor/pixel.jpg" alt="Duas pessoas diante de uma fogueira em pixel art" loading="lazy"><figcaption>Pixel art</figcaption></figure>
+      <figure><img src="img/motor/tinta.jpg" alt="Onda e viajante pintados a pincel" loading="lazy"><figcaption>Pincel e tinta</figcaption></figure>
+    </div>
+    <p class="credito">Cenas: <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">Lemo-Opuscar by Lemomo (LemoLab)</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Imagens recortadas; o vídeo desta página ganhou textos e narração.</p>
+  </section>
+
+  <section id="como">
+    <h2>Como funciona</h2>
+    <div class="funciona">
+      <video controls preload="none" playsinline poster="img/motor/como-funciona.jpg" aria-label="Vídeo de 38 segundos com exemplos de estilos e de como pedir"><source src="img/motor/como-funciona.mp4" type="video/mp4"></video>
+      <div>
+        <ol class="passos">
+          <li><i>1</i><div><h3>Instale</h3><p>O manual traz o texto para colar no Claude, que faz a instalação e pede a sua permissão antes de instalar qualquer programa.</p></div></li>
+          <li><i>2</i><div><h3>Peça</h3><p>Escreva em português o assunto, o estilo, a duração e o formato.</p></div></li>
+          <li><i>3</i><div><h3>Confira e publique</h3><p>Assista até o fim, confira nomes e números e poste.</p></div></li>
+        </ol>
+        <h3>Um pedido do manual</h3>
+        <p class="pedido">Use a skill lemo-opuscar. Faça um vídeo vertical de 30 segundos no estilo Whiteboard explicando como funciona o meu serviço de [descreva].</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Exemplos de uso</h2>
+    <p class="intro">Quatro ideias para quem precisa mostrar um produto ou um serviço.</p>
+    <div class="grade quatro">
+      <figure><img src="img/motor/holograma.jpg" alt="Bicicleta desenhada como holograma" loading="lazy"><figcaption>Mostre o produto<span>O produto montado peça por peça, em holograma.</span></figcaption></figure>
+      <figure><img src="img/motor/neon.jpg" alt="Letreiro de néon com um gato e um aquário" loading="lazy"><figcaption>Anuncie a promoção<span>A oferta da semana num letreiro de néon.</span></figcaption></figure>
+      <figure><img src="img/motor/oleo.jpg" alt="Rua com guarda-chuvas coloridos em pintura" loading="lazy"><figcaption>Conte a sua história<span>A origem do negócio em pintura, com voz calma.</span></figcaption></figure>
+      <figure><img src="img/motor/quadro.jpg" alt="Desenho de um satélite em quadro branco" loading="lazy"><figcaption>Explique o serviço<span>O passo a passo desenhado num quadro branco.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que vem no manual</h2>
+    <div class="dentro">
+      <img src="img/motor/capa-manual.jpg" alt="Capa do manual Motor de Conteúdo" loading="lazy">
+      <ul class="lista">
+        <li>Links oficiais das ferramentas</li>
+        <li>Instalação sem digitar comandos, para quem nunca programou</li>
+        <li>Instalação por comandos, no Windows e no Mac</li>
+        <li>Pedidos prontos, com os trechos que você troca entre colchetes</li>
+        <li>O que conferir antes de publicar</li>
+        <li>Soluções para os erros mais comuns</li>
+        <li>Instalação das ferramentas de 3D do Blender (opcional)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Antes de comprar</h2>
+    <p class="intro">Confira o que é preciso para usar o manual.</p>
+    <div class="avisos">
+      <div><h3>O que você compra</h3><p>O manual. A ferramenta de vídeos, Lemo-Opuscar.</p></div>
+      <div><h3>Plano do Claude</h3><p>Precisa ser pago, e é cobrado à parte pela Anthropic. O plano gratuito não serve.</p></div>
+      <div><h3>Computador</h3><p>Windows ou Mac. Só pelo celular não funciona.</p></div>
+      <div><h3>Limite de uso</h3><p>Consome do seu plano, depende do tempo e duração do vídeo.</p></div>
+      <div><h3>Narração</h3><p>Pode usar o serviço de voz disponível no repositório ou você grava com a sua própria voz.</p></div>
+      <div><h3>Gerador de imagens</h3><p>Os estilos Manga Panels, Text Flash Cuts e Comic History Cartoon precisam de um gerador à parte. Os outros funcionam sem ele.</p></div>
+    </div>
+  </section>
+
+  <section id="oferta">
+    <div class="fechamento">
+    <div class="oferta">
+      <div class="sobretitulo">PDF em português · 8 páginas</div>
+      <h2>Motor de Conteúdo</h2>
+      <div class="valor"><strong><span>R$</span>37<span>,00</span></strong><em>ou em até 8x no cartão</em></div>
+      <a class="botao" href="#oferta" data-inscricao>Quero o manual</a>
+      <p class="miudo">O manual é entregue pela Kiwify, no e-mail informado na compra. O parcelamento tem acréscimo, mostrado no pagamento.</p>
+    </div>
+    <div class="garantia">
+      <h3>Garantia de 7 dias</h3>
+      <p>Você pode pedir o reembolso do valor integral em até 7 dias depois da compra, sem explicar o motivo.</p>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas</h2>
+    <div class="duvidas">
+      <details><summary>Preciso saber programar ou editar vídeo?</summary><p>Não. Você escreve o pedido em português e responde ao que o Claude perguntar. Os comandos do manual só são necessários se a primeira forma de instalar falhar.</p></details>
+      <details><summary>Os vídeos que eu fizer são meus?</summary><p>Sim, inclusive para uso comercial, segundo a licença da Lemo-Opuscar. Músicas, fotos e outros materiais de terceiros que você colocar seguem as regras de quem os fez.</p></details>
+      <details><summary>Posso usar as minhas cores e a minha logo?</summary><p>Sim. Você pede no texto e deixa o arquivo da logo na pasta do projeto.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Para criar, não: é preciso um computador com Windows ou Mac. Depois de pronto, o vídeo pode ser postado de qualquer aparelho.</p></details>
+      <details><summary>Vem com aulas em vídeo?</summary><p>Não. O Motor de Conteúdo é um manual em PDF.</p></details>
+    </div>
+  </section>
+
+<footer>
+    <span>ObraIA · por Lucas Mendes · 2026 · <a href="privacidade.html">Privacidade</a></span>
+    <div><a class="icone" href="https://www.instagram.com/eng.lucasmendess/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>@eng.lucasmendess</span></a><a class="icone" href="https://wa.me/5581997977068" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.1 1.5 1.9 2 .2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4v.4c0 .4-.2.9-.6 1.1-.5.3-1.2.5-2 .3-1.4-.4-2.6-1.2-3.6-2.3-.9-1-1.6-2.2-1.8-3.4-.1-.6 0-1.1.3-1.5z" fill="currentColor"/></svg><span>(81) 99797-7068</span></a></div>
+  <p class="independente">Produto independente, sem vínculo com a Anthropic. Claude é uma marca da Anthropic.</p></footer>
+</main>
+
+<script>
+  // Endereço da página de pagamento deste produto na Kiwify.
+  // Enquanto estiver vazio, os botões levam para o bloco de oferta.
+  const LINK_INSCRICAO = 'https://pay.kiwify.com.br/BjnaVOQ';
+  if (LINK_INSCRICAO) document.querySelectorAll('[data-inscricao]').forEach(a => { a.href = LINK_INSCRICAO; a.target = '_blank'; a.rel = 'noopener'; });
+
+  const raiz = document.documentElement;
+  const barra = document.getElementById('barra');
+  const marcarTopo = () => barra.classList.toggle('rolou', scrollY > 420);
+  addEventListener('scroll', marcarTopo, { passive:true }); marcarTopo();
+
+  // Cérebro de neurônios: pontos na forma de dois hemisférios, girando devagar,
+  // com sinais laranja passando de um neurônio para outro.
+  (() => {
+    const tela = document.getElementById('cerebro');
+    const ctx = tela.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let L, A, dpr;
+    const ajustar = () => { dpr = Math.min(devicePixelRatio || 1, 2); L = innerWidth; A = innerHeight; tela.width = L * dpr; tela.height = A * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    ajustar(); addEventListener('resize', ajustar);
+
+    // Monta os pontos
+    const pts = [];
+    const N = innerWidth < 700 ? 600 : 1100;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < N; i++) {
+      const lado = i % 2 ? 1 : -1;
+      const u = rnd() * Math.PI * 2, v = Math.acos(2 * rnd() - 1);
+      let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
+      const dobra = 1 + 0.07 * Math.sin(7 * u + 3 * v) * Math.sin(5 * v);
+      x *= 0.52 * dobra; y *= 0.6 * dobra; z *= 0.86 * dobra;
+      x = lado * (0.05 + Math.abs(x));
+      if (y < -0.25) y *= 0.85;
+      pts.push({ x, y: y * -1 + 0.02, z, laranja: rnd() < 0.03 });
+    }
+    // Ligações entre vizinhos próximos
+    const viz = pts.map(() => []); const lig = [];
+    for (let i = 0; i < N; i++) {
+      const d = [];
+      for (let j = 0; j < N; j++) if (i !== j) { const a = pts[i], b = pts[j]; const q = (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2; if (q < 0.018) d.push([q, j]); }
+      d.sort((p, q) => p[0] - q[0]).slice(0, 2).forEach(([, j]) => { if (i < j || !viz[j].includes(i)) { lig.push([i, j]); viz[i].push(j); viz[j].push(i); } });
+    }
+    // Sinais
+    const sinais = [];
+    const novoSinal = () => { const a = Math.floor(rnd() * N); if (viz[a].length) sinais.push({ a, b: viz[a][Math.floor(rnd() * viz[a].length)], t: 0, saltos: 6 + Math.floor(rnd() * 8) }); };
+
+    const proj = new Array(N);
+    let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / L - .5; my = e.clientY / A - .5; });
+    let corTexto = '242,240,235', quadro = 0;
+    const lerCor = () => { const c = getComputedStyle(raiz).getPropertyValue('--texto').trim(); const m = c.match(/\d+(\.\d+)?/g); if (m && m.length >= 3) corTexto = m.slice(0, 3).map(Number).map(Math.round).join(','); else if (c.startsWith('#')) { const h = c.slice(1); corTexto = [0, 2, 4].map(k => parseInt(h.substr(k, 2), 16)).join(','); } };
+
+    const desenhar = (tempo) => {
+      if (quadro++ % 6 === 0) lerCor();
+      ctx.clearRect(0, 0, L, A);
+      const estreito = L < 860;
+      const cx = estreito ? L * .5 : L * .33, cy = A * .48;
+      const R = Math.min(L * (estreito ? .62 : .36), A * .62);
+      const rolado = Math.min(scrollY / (A * .9), 1);
+      const alfaGeral = 0.8 - rolado * 0.5;
+      const giro = tempo * 0.00011 + mx * 0.6, incl = -0.28 + my * 0.25;
+      const cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(incl), si = Math.sin(incl);
+      for (let i = 0; i < N; i++) {
+        const p = pts[i];
+        let x = p.x * cg - p.z * sg, z = p.x * sg + p.z * cg;
+        let y = p.y * ci - z * si; z = p.y * si + z * ci;
+        const f = 2.6 / (2.6 + z);
+        proj[i] = { x: cx + x * R * f, y: cy + y * R * f, z, f };
+      }
+      ctx.lineWidth = .6;
+      for (const [i, j] of lig) {
+        const a = proj[i], b = proj[j];
+        const prof = (1 - (a.z + b.z) / 2) / 2;
+        ctx.strokeStyle = `rgba(${corTexto},${(0.03 + prof * 0.09) * alfaGeral})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (let i = 0; i < N; i++) {
+        const a = proj[i]; const prof = (1 - a.z) / 2;
+        ctx.fillStyle = pts[i].laranja ? `rgba(242,132,58,${(0.35 + prof * 0.6) * alfaGeral})` : `rgba(${corTexto},${(0.08 + prof * 0.42) * alfaGeral})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, 0.45 + prof * 0.95 * a.f, 0, 7); ctx.fill();
+      }
+      if (!parado) {
+        if (sinais.length < 16 && rnd() < 0.18) novoSinal();
+        for (let k = sinais.length - 1; k >= 0; k--) {
+          const s = sinais[k]; s.t += 0.045;
+          if (s.t >= 1) { s.saltos--; const prox = viz[s.b].filter(n => n !== s.a); if (!s.saltos || !prox.length) { sinais.splice(k, 1); continue; } s.a = s.b; s.b = prox[Math.floor(rnd() * prox.length)]; s.t = 0; }
+          const a = proj[s.a], b = proj[s.b];
+          const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
+          ctx.strokeStyle = `rgba(242,132,58,${0.35 * alfaGeral})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = `rgba(242,132,58,${0.18 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+          ctx.fillStyle = `rgba(255,190,140,${0.95 * alfaGeral})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
+        }
+        requestAnimationFrame(desenhar);
+      }
+    };
+    requestAnimationFrame(desenhar);
+    if (parado) addEventListener('scroll', () => requestAnimationFrame(desenhar), { passive:true });
+  })();
+</script>
+<script src="monitor.js"></script>
+</body>
+</html>

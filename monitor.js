@@ -28,7 +28,7 @@ const OBRAIA_CONFIG = {
 
   // Nome do produto de cada página, usado nos relatórios
   var PAGINAS = {
-    'curso-claude': 'Curso Claude', 'curso-chatgpt': 'Curso ChatGPT', 'curso-n8n': 'Curso n8n',
+    'motor-de-conteudo': 'Motor de Conteúdo', 'curso-claude': 'Curso Claude', 'curso-chatgpt': 'Curso ChatGPT', 'curso-n8n': 'Curso n8n',
     'combo-dominante-ia': 'Combo Dominante da IA', 'obraia': 'ObraIA', 'links': 'Link na bio'
   };
   function pagina(caminho) {
