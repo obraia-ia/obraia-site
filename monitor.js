@@ -7,7 +7,7 @@
    ============================================================ */
 const OBRAIA_CONFIG = {
   GA4_ID: 'G-KKXS1NLZ9Y',          // Google Analytics 4: começa com "G-"
-  META_PIXEL_ID: ''    // Pixel da Meta: só números (15 ou 16 dígitos)
+  META_PIXEL_ID: '1220754070359943'  // Pixel da Meta: só números (15 ou 16 dígitos)
 };
 
 /* ============================================================
