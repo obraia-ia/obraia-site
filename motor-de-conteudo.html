@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor de Conteúdo: vídeos no Claude | ObraIA</title>
-<meta name="description" content="Manual em português para criar vídeos explicativos narrados no Claude, em 99 estilos. PDF por R$ 37,00.">
+<meta name="description" content="Manual em português para instalar e usar no Claude um time de skills que gera vídeos narrados em 99 estilos. PDF por R$ 37,00.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -27 124 124'%3E%3Crect x='-12' y='-27' width='124' height='124' rx='26' fill='%230E0E0D'/%3E%3Cpath d='M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z' fill='%23F2F0EB'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -109,6 +109,7 @@
   }
   @media (max-width:520px) {
     .marca .por { display:none; }
+    .mini { font-size:13px; padding:9px 12px; }
     .intro { text-align:center; hyphens:manual; }
     section { padding:48px 0; }
     .abertura .botao { display:block; }
@@ -195,7 +196,7 @@
 <div class="barra" id="barra">
   <header class="wrap">
     <a class="marca" href="index.html" aria-label="ObraIA, por Lucas Mendes"><svg class="ondas" width="26" height="18" viewBox="0 0 100 70.1" aria-hidden="true"><path d="M0.0,24.4 0.1,24.8 0.5,24.9 4.7,24.5 10.3,22.8 17.3,18.9 25.3,13.2 29.7,10.5 31.2,9.8 34.7,8.8 38.1,8.3 42.4,8.7 45.4,9.8 48.2,11.5 52.7,15.7 58.9,20.1 62.6,22.2 66.5,23.8 69.0,24.5 74.0,25.1 78.6,25.0 81.4,24.4 85.0,23.2 90.1,20.5 99.7,13.6 99.9,1.2 99.6,0.7 95.8,0.7 92.1,1.3 89.6,1.9 87.2,3.0 83.2,5.2 81.6,6.3 77.7,9.8 71.8,13.5 67.7,15.3 65.7,15.9 63.2,16.3 60.8,16.4 57.3,15.9 53.4,14.3 51.0,12.7 45.8,8.5 40.6,5.1 36.3,2.9 32.4,1.4 27.3,0.3 24.1,0.0 19.8,0.1 17.0,0.7 13.5,1.9 8.4,4.6 0.1,11.3Z M0.0,34.5 0.0,35.2 0.4,35.9 3.3,38.5 8.8,42.3 11.6,44.0 17.4,46.3 22.1,47.2 25.3,47.3 29.8,46.8 34.0,45.6 37.2,44.1 41.1,41.9 45.9,38.2 52.1,34.4 55.7,32.7 58.9,31.7 61.5,31.2 63.7,31.0 65.8,31.2 69.4,32.2 72.4,33.8 76.3,37.4 79.9,40.2 83.0,42.3 88.1,45.2 90.7,46.2 94.4,47.3 99.4,47.8 99.9,47.5 99.9,39.4 99.7,33.9 94.7,36.6 90.3,38.3 86.4,38.8 83.3,38.6 79.9,37.7 76.5,36.0 69.4,30.8 62.8,26.9 57.1,24.6 54.1,23.7 51.1,23.1 47.4,22.8 43.3,23.0 40.2,23.7 37.2,24.8 33.9,26.4 25.6,32.8 22.5,34.8 19.0,36.6 14.5,38.0 11.8,38.3 8.0,38.1 6.3,37.6 3.8,36.5 0.3,34.2Z M0.0,45.4 0.0,57.7 0.2,58.2 5.4,55.5 9.6,53.9 12.9,53.4 14.8,53.4 18.2,53.9 19.6,54.4 22.8,56.2 29.4,61.9 35.0,65.7 38.6,67.5 40.8,68.4 45.4,69.7 49.7,70.0 55.1,69.7 59.1,68.5 61.6,67.4 65.8,65.1 69.2,63.0 74.0,59.4 77.5,57.4 81.2,55.6 84.7,54.5 88.2,54.0 91.0,54.1 92.8,54.5 95.7,55.6 99.7,58.9 99.9,58.7 99.9,58.0 99.6,57.6 96.1,54.8 91.0,51.4 87.0,49.2 83.2,47.6 79.4,46.5 76.8,45.9 72.4,45.7 68.9,45.9 66.3,46.5 61.8,48.2 58.5,49.9 47.5,57.8 43.2,59.9 41.3,60.5 37.4,61.2 33.4,61.1 31.0,60.5 27.9,59.0 25.5,57.4 22.5,54.8 20.1,53.1 13.5,49.2 10.0,47.6 5.2,46.0 0.6,45.0 0.2,45.0Z"/></svg><span aria-hidden="true"><span class="o">Obra</span><span class="ia">IA</span></span><span class="por" aria-hidden="true">por Lucas Mendes</span></a>
-    <a class="mini" href="#oferta" data-inscricao>Quero o manual</a>
+    <a class="mini" href="#oferta" data-inscricao>Quero criar meus vídeos</a>
   </header>
 </div>
 
@@ -203,14 +204,23 @@
   <section class="abertura">
     <div>
       <div class="sobretitulo">Motor de Conteúdo · manual em português</div>
-      <h1>Vídeos explicativos <span>feitos pelo Claude</span></h1>
-      <p class="texto">O manual Motor de Conteúdo ensina a instalar no Claude a ferramenta gratuita Lemo-Opuscar e traz pedidos prontos em português para gerar vídeos narrados em 99 estilos.</p>
-      <a class="botao" href="#oferta" data-inscricao>Quero o manual</a>
+      <h1>Vídeos explicativos <span>feitos por um time de&nbsp;skills</span></h1>
+      <p class="texto">Skills gratuitas, instaladas no Claude, geram vídeos narrados em 99 estilos. A instalação e a forma de usar estão dentro do manual Motor de Conteúdo, com pedidos prontos em português.</p>
+      <a class="botao" href="#oferta" data-inscricao>Quero criar meus vídeos</a>
       <p class="miudo">PDF de 8 páginas. Para usar, você precisa de um plano pago do Claude e de um computador.</p>
     </div>
     <div class="mural" aria-hidden="true">
       <div class="coluna"><img src="img/motor/oleo.jpg" alt=""><img src="img/motor/gravura.jpg" alt=""><img src="img/motor/neon.jpg" alt=""><img src="img/motor/caixa-de-luz.jpg" alt=""><img src="img/motor/oleo.jpg" alt=""><img src="img/motor/gravura.jpg" alt=""><img src="img/motor/neon.jpg" alt=""><img src="img/motor/caixa-de-luz.jpg" alt=""></div>
       <div class="coluna desce"><img src="img/motor/vitral.jpg" alt=""><img src="img/motor/holograma.jpg" alt=""><img src="img/motor/planta.jpg" alt=""><img src="img/motor/pixel.jpg" alt=""><img src="img/motor/vitral.jpg" alt=""><img src="img/motor/holograma.jpg" alt=""><img src="img/motor/planta.jpg" alt=""><img src="img/motor/pixel.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section id="time">
+    <h2>O time de skills</h2>
+    <p class="intro">Skill é um pacote de instruções que ensina o Claude a fazer um tipo de trabalho, como uma receita entregue a quem já sabe cozinhar. A instalação e a forma de usar estão dentro do manual.</p>
+    <div class="avisos">
+      <div><h3>Vídeos: Lemo-Opuscar</h3><p>É a skill que cria o vídeo no estilo que você pedir, do roteiro ao arquivo pronto, com narração.</p></div>
+      <div><h3>3D: Blender Skills (opcional)</h3><p>São 95 guias especializados em objetos e cenas em 3D. Os vídeos funcionam sem eles.</p></div>
     </div>
   </section>
 
@@ -234,8 +244,8 @@
       <video controls preload="none" playsinline poster="img/motor/como-funciona.jpg" aria-label="Vídeo de 38 segundos com exemplos de estilos e de como pedir"><source src="img/motor/como-funciona.mp4" type="video/mp4"></video>
       <div>
         <ol class="passos">
-          <li><i>1</i><div><h3>Instale</h3><p>O manual traz o texto para colar no Claude, que faz a instalação e pede a sua permissão antes de instalar qualquer programa.</p></div></li>
-          <li><i>2</i><div><h3>Peça</h3><p>Escreva em português o assunto, o estilo, a duração e o formato.</p></div></li>
+          <li><i>1</i><div><h3>Instale</h3><p>O manual traz o texto para colar no Claude, que instala a skill de vídeos e pede a sua permissão antes de instalar qualquer programa.</p></div></li>
+          <li><i>2</i><div><h3>Peça</h3><p>Escreva em português o assunto, o estilo, a duração e o formato. O manual mostra como montar o pedido.</p></div></li>
           <li><i>3</i><div><h3>Confira e publique</h3><p>Assista até o fim, confira nomes e números e poste.</p></div></li>
         </ol>
         <h3>Um pedido do manual</h3>
@@ -260,13 +270,14 @@
     <div class="dentro">
       <img src="img/motor/capa-manual.jpg" alt="Capa do manual Motor de Conteúdo" loading="lazy">
       <ul class="lista">
-        <li>Links oficiais das ferramentas</li>
+        <li>Links oficiais das skills e dos programas</li>
         <li>Instalação sem digitar comandos, para quem nunca programou</li>
         <li>Instalação por comandos, no Windows e no Mac</li>
+        <li>Como usar: o que escrever para pedir cada vídeo</li>
         <li>Pedidos prontos, com os trechos que você troca entre colchetes</li>
         <li>O que conferir antes de publicar</li>
         <li>Soluções para os erros mais comuns</li>
-        <li>Instalação das ferramentas de 3D do Blender (opcional)</li>
+        <li>Instalação das skills de 3D do Blender (opcional)</li>
       </ul>
     </div>
   </section>
@@ -275,7 +286,7 @@
     <h2>Antes de comprar</h2>
     <p class="intro">Confira o que é preciso para usar o manual.</p>
     <div class="avisos">
-      <div><h3>O que você compra</h3><p>O manual. A ferramenta de vídeos, Lemo-Opuscar.</p></div>
+      <div><h3>O que você compra</h3><p>O manual, com a instalação e a forma de usar. As skills são gratuitas e feitas por outros autores.</p></div>
       <div><h3>Plano do Claude</h3><p>Precisa ser pago, e é cobrado à parte pela Anthropic. O plano gratuito não serve.</p></div>
       <div><h3>Computador</h3><p>Windows ou Mac. Só pelo celular não funciona.</p></div>
       <div><h3>Limite de uso</h3><p>Consome do seu plano, depende do tempo e duração do vídeo.</p></div>
@@ -290,7 +301,7 @@
       <div class="sobretitulo">PDF em português · 8 páginas</div>
       <h2>Motor de Conteúdo</h2>
       <div class="valor"><strong><span>R$</span>37<span>,00</span></strong><em>ou em até 8x no cartão</em></div>
-      <a class="botao" href="#oferta" data-inscricao>Quero o manual</a>
+      <a class="botao" href="#oferta" data-inscricao>Quero criar meus vídeos</a>
       <p class="miudo">O manual é entregue pela Kiwify, no e-mail informado na compra. O parcelamento tem acréscimo, mostrado no pagamento.</p>
     </div>
     <div class="garantia">
