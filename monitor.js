@@ -36,6 +36,26 @@ const OBRAIA_CONFIG = {
     return PAGINAS[p] || 'Página inicial';
   }
 
+  /* ---------- Levar a origem da visita até o pagamento ---------- */
+  // Quem chega por um anúncio traz "etiquetas" no endereço (utm_...). Só elas são copiadas
+  // para o link da Kiwify, que assim mostra de onde veio cada venda.
+  // Não usa cookie nem guarda nada no aparelho, por isso não depende do aviso.
+  var ETIQUETAS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'src', 'sck'];
+  function levarOrigem(a) {
+    try {
+      var destino = new URL(a.href);
+      if (destino.hostname !== 'pay.kiwify.com.br') return;
+      var chegada = new URLSearchParams(location.search), mudou = false;
+      ETIQUETAS.forEach(function (nome) {
+        var valor = chegada.get(nome);
+        if (valor && !destino.searchParams.has(nome)) { destino.searchParams.set(nome, valor); mudou = true; }
+      });
+      if (mudou) a.href = destino.toString();
+    } catch (e) {}
+  }
+  function marcarLinks() { Array.prototype.forEach.call(document.querySelectorAll('a[href*="pay.kiwify.com.br"]'), levarOrigem); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarLinks); else marcarLinks();
+
   /* ---------- Ligar Google Analytics e Pixel ---------- */
   function ligarGA4() {
     if (!OBRAIA_CONFIG.GA4_ID) return;
