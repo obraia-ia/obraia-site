@@ -103,7 +103,8 @@ const OBRAIA_CONFIG = {
     var href = el.getAttribute('href') || '';
     var mentoria = el.getAttribute('data-mentoria');
     if (mentoria) return evento('abriu_questionario', { mentoria: 'Mentoria ' + mentoria }, ['trackCustom', 'AbriuQuestionario']);
-    if (/pay\.kiwify\.com\.br/.test(href)) return evento('begin_checkout', { produto: pagina(), link: href }, ['track', 'InitiateCheckout']);
+    // Só o Analytics: o "início de compra" do Pixel é enviado pela própria Kiwify ao abrir o pagamento (senão conta em dobro).
+    if (/pay\.kiwify\.com\.br/.test(href)) return evento('begin_checkout', { produto: pagina(), link: href });
     if (/wa\.me|whatsapp/.test(href)) return evento('clique_whatsapp', {}, ['track', 'Contact']);
     if (/instagram\.com/.test(href)) return evento('clique_instagram', {}, ['trackCustom', 'CliqueInstagram']);
     var interno = /^(index|links|obraia|combo-dominante-ia|curso-[a-z0-9]+)\.html/.exec(href);
